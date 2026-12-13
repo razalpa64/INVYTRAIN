@@ -204,7 +204,7 @@ export function EventPreviewStudio() {
 
         {tab === "rsvp" && (
           <div className="py-5">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-burnt-orange">
                 Interactive Guest RSVP Demo
               </p>
@@ -262,7 +262,7 @@ export function EventPreviewStudio() {
                   <button
                     type="button"
                     onClick={() => setAttendance("attending")}
-                    className={`h-9 rounded-xl border text-xs font-medium transition-colors ${
+                    className={`min-h-[40px] rounded-xl border px-2 text-[11px] font-medium transition-colors sm:h-9 sm:text-xs ${
                       attendance === "attending"
                         ? "border-burnt-orange bg-burnt-orange/15 text-burnt-orange"
                         : isDark
@@ -275,7 +275,7 @@ export function EventPreviewStudio() {
                   <button
                     type="button"
                     onClick={() => setAttendance("unable")}
-                    className={`h-9 rounded-xl border text-xs font-medium transition-colors ${
+                    className={`min-h-[40px] rounded-xl border px-2 text-[11px] font-medium transition-colors sm:h-9 sm:text-xs ${
                       attendance === "unable"
                         ? "border-burnt-orange bg-burnt-orange/15 text-burnt-orange"
                         : isDark

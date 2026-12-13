@@ -78,17 +78,17 @@ export default function ProjectsPage() {
                 usability, and complete client ownership.
               </p>
 
-              <div className="mt-8 flex flex-wrap gap-3.5">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-3.5">
                 <Link
                   href="/contact?division=projects"
-                  className="inline-flex h-12 items-center gap-2 rounded-full bg-charcoal px-7 text-sm font-medium text-soft-white transition-colors hover:bg-burnt-orange"
+                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-charcoal px-6 text-sm font-medium text-soft-white transition-colors hover:bg-burnt-orange sm:w-auto sm:px-7"
                 >
                   <span>Start a Project Brief</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <a
                   href="#project-portfolio"
-                  className="inline-flex h-12 items-center gap-2 rounded-full border border-charcoal/20 bg-warm-ivory/70 px-7 text-sm font-medium text-charcoal transition-colors hover:border-charcoal"
+                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-charcoal/20 bg-warm-ivory/70 px-6 text-sm font-medium text-charcoal transition-colors hover:border-charcoal sm:w-auto sm:px-7"
                 >
                   <span>Explore Work</span>
                 </a>

@@ -153,7 +153,7 @@ export default function HomePage() {
               <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-6 px-5 py-10 sm:px-8 lg:min-h-[26rem] lg:grid-cols-12 lg:gap-8 lg:py-20">
                 <div
                   aria-hidden="true"
-                  className={`pointer-events-none absolute right-5 top-4 select-none font-display text-[4.5rem] font-bold leading-[0.75] tracking-[-0.08em] text-deep-brown/[0.06] opacity-60 sm:text-[6rem] lg:top-1/2 lg:-translate-y-1/2 lg:text-[14rem] lg:opacity-100 ${
+                  className={`pointer-events-none absolute right-5 top-7 select-none font-display text-[3.5rem] font-bold leading-[0.75] tracking-[-0.08em] text-deep-brown/[0.06] opacity-55 sm:top-4 sm:text-[6rem] lg:top-1/2 lg:-translate-y-1/2 lg:text-[14rem] lg:opacity-100 ${
                     row.reverse ? "lg:right-8" : "lg:right-auto lg:left-8"
                   }`}
                 >
@@ -240,10 +240,13 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {OPERATES_CARDS.map((card) => (
-              <Reveal key={card.num}>
-                <article className="relative flex h-full flex-col overflow-hidden rounded-xl border border-warm-grey bg-soft-white shadow-[0_14px_30px_-24px_rgba(37,37,37,0.22)]">
+          <Reveal>
+            <div className="mt-10 -mx-5 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:mt-12 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
+              {OPERATES_CARDS.map((card) => (
+                <article
+                  key={card.num}
+                  className="relative flex w-[78vw] max-w-[290px] shrink-0 snap-start flex-col overflow-hidden rounded-xl border border-warm-grey bg-soft-white shadow-[0_14px_30px_-24px_rgba(37,37,37,0.22)] sm:h-full sm:w-auto sm:max-w-none sm:shrink"
+                >
                   <span
                     className={`absolute left-0 top-0 z-10 grid h-7 min-w-11 place-items-center rounded-br-lg px-2.5 font-mono text-[11px] font-semibold ${card.badgeClass}`}
                   >
@@ -255,7 +258,7 @@ export default function HomePage() {
                       src={card.imagePath}
                       alt={card.imageAlt}
                       fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      sizes="(max-width: 640px) 78vw, (max-width: 1024px) 50vw, 25vw"
                       className="object-cover"
                     />
                   </div>
@@ -269,9 +272,9 @@ export default function HomePage() {
                     </p>
                   </div>
                 </article>
-              </Reveal>
-            ))}
-          </div>
+              ))}
+            </div>
+          </Reveal>
 
           <div className="mt-7 inline-flex items-center gap-3">
             <span aria-hidden="true" className="grid grid-cols-3 gap-[3px]">

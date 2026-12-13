@@ -35,7 +35,7 @@ export function WorkDirectory() {
               role="tab"
               aria-selected={active}
               onClick={() => setFilter(option)}
-              className={`h-10 rounded-full px-5 text-sm font-medium transition-colors ${
+              className={`h-9 rounded-full px-4 text-xs font-medium transition-colors sm:h-10 sm:px-5 sm:text-sm ${
                 active
                   ? "bg-charcoal text-soft-white"
                   : "border border-warm-grey bg-soft-white text-charcoal hover:border-charcoal/35"
@@ -119,13 +119,13 @@ export function WorkDirectory() {
                 </p>
               )}
 
-              <div className="mt-6 flex flex-wrap gap-3">
+              <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3">
                 {item.liveUrl && (
                   <a
                     href={item.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-10 items-center gap-1.5 rounded-full bg-charcoal px-5 text-xs font-medium text-soft-white transition-colors hover:bg-burnt-orange"
+                    className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full bg-charcoal px-5 text-xs font-medium text-soft-white transition-colors hover:bg-burnt-orange sm:w-auto"
                   >
                     <span>Visit Live Product</span>
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -133,7 +133,7 @@ export function WorkDirectory() {
                 )}
                 <Link
                   href={`/contact?division=${item.enquiryDivision}`}
-                  className="inline-flex h-10 items-center gap-1.5 rounded-full border border-charcoal/20 px-5 text-xs font-medium text-charcoal transition-colors hover:border-charcoal"
+                  className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full border border-charcoal/20 px-5 text-xs font-medium text-charcoal transition-colors hover:border-charcoal sm:w-auto"
                 >
                   <span>Enquire About Similar Work</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

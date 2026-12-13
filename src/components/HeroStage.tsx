@@ -74,13 +74,13 @@ export function HeroStage() {
       className="relative overflow-hidden bg-soft-white"
     >
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="relative grid min-h-[580px] items-start lg:min-h-[700px]">
-          {/* Isometric SVG Stage (Responsive framing so the 3D tower stays centered & large on mobile/tablet) */}
+        <div className="relative grid items-start lg:min-h-[700px]">
+          {/* Isometric SVG Stage (Responsive framing so the 3D tower stays centered & crisp on mobile/tablet) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none order-2 mt-2 overflow-hidden pb-4 lg:order-none lg:col-start-1 lg:row-start-1 lg:mt-0 lg:overflow-visible lg:pb-0"
+            className="pointer-events-none order-2 mx-auto mt-1 aspect-[490/620] w-full max-w-[420px] overflow-hidden [mask-image:linear-gradient(to_right,transparent_0%,black_7%,black_96%,transparent_100%)] lg:order-none lg:col-start-1 lg:row-start-1 lg:mx-0 lg:mt-0 lg:aspect-auto lg:max-w-none lg:overflow-visible lg:[mask-image:none]"
           >
-            <div className="w-[235%] -ml-[114%] sm:w-[155%] sm:-ml-[55%] lg:ml-0 lg:w-full">
+            <div className="-ml-[121%] -mt-[8%] w-[245%] lg:m-0 lg:w-full">
               <svg
                 viewBox="0 0 1200 780"
                 fill="none"
@@ -814,10 +814,10 @@ export function HeroStage() {
           </div>
 
           {/* Foreground Left Editorial Copy (Uncrowded & cleanly aligned) */}
-          <div className="relative z-20 order-1 max-w-[520px] pt-8 lg:order-none lg:col-start-1 lg:row-start-1 lg:pt-20">
+          <div className="relative z-20 order-1 max-w-[520px] pt-6 sm:pt-8 lg:order-none lg:col-start-1 lg:row-start-1 lg:pt-20">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-x-8 -inset-y-6 -z-10 rounded-[36px] bg-soft-white/80 backdrop-blur-md [mask-image:radial-gradient(110%_95%_at_36%_46%,#000_58%,transparent_100%)]"
+              className="pointer-events-none absolute -inset-x-8 -inset-y-6 -z-10 hidden rounded-[36px] bg-soft-white/80 backdrop-blur-md [mask-image:radial-gradient(110%_95%_at_36%_46%,#000_58%,transparent_100%)] lg:block"
             />
 
             <div className="inline-flex items-center gap-2 rounded-full border border-warm-grey bg-warm-ivory/95 px-3 py-1.5 shadow-[0_1px_2px_rgba(37,37,37,0.05)] sm:gap-2.5 sm:px-3.5">
@@ -860,9 +860,9 @@ export function HeroStage() {
             {/* Clean Brand Crest Proof underneath */}
             <Link
               href="/about"
-              className="group mt-7 inline-flex items-center gap-3.5 border-t border-warm-grey pt-5 lg:mt-9"
+              className="group mt-5 inline-flex items-center gap-3.5 border-t border-warm-grey pt-4 sm:mt-7 sm:pt-5 lg:mt-9"
             >
-              <span className="h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-black ring-1 ring-charcoal/15">
+              <span className="h-11 w-11 shrink-0 overflow-hidden rounded-xl bg-black ring-1 ring-charcoal/15 lg:h-12 lg:w-12">
                 <Image
                   src={BRAND.markPath}
                   alt="INVYTRA"
@@ -888,7 +888,7 @@ export function HeroStage() {
       {/* Atmospheric bottom handoff */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-12 bg-gradient-to-b from-transparent via-[#F3EEE6]/70 to-[#F3EEE6] lg:h-24"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-10 bg-gradient-to-b from-transparent via-[#F3EEE6]/70 to-[#F3EEE6] lg:h-24"
       />
     </section>
   );

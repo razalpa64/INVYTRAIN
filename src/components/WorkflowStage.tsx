@@ -43,7 +43,7 @@ const FOCUS_STAGES: FocusStageSpec[] = [
     nodeX: 25,
     nodeY: 48,
     mobileX: 74,
-    mobileY: 8,
+    mobileY: 16,
     calloutStyle: { left: "4%", top: "68%" },
     arrowPath: "M 250 280 Q 242 296 218 306",
   },
@@ -58,7 +58,7 @@ const FOCUS_STAGES: FocusStageSpec[] = [
     nodeX: 40,
     nodeY: 48,
     mobileX: 74,
-    mobileY: 22,
+    mobileY: 38,
     calloutStyle: { left: "15%", top: "6%" },
     arrowPath: "M 400 152 Q 392 128 372 118",
   },
@@ -73,7 +73,7 @@ const FOCUS_STAGES: FocusStageSpec[] = [
     nodeX: 68,
     nodeY: 24,
     mobileX: 26,
-    mobileY: 36,
+    mobileY: 60,
     calloutStyle: { left: "33%", top: "6%" },
     arrowPath: "M 616 108 Q 594 104 574 104",
   },
@@ -88,7 +88,7 @@ const FOCUS_STAGES: FocusStageSpec[] = [
     nodeX: 83,
     nodeY: 72,
     mobileX: 74,
-    mobileY: 50,
+    mobileY: 82,
     calloutStyle: { left: "26%", top: "68%" },
     arrowPath: "M 766 324 Q 710 388 552 368",
   },
@@ -101,7 +101,7 @@ const GRAPH_NODES = [
     x: 9,
     y: 48,
     mx: 26,
-    my: 8,
+    my: 16,
     shape: "circle",
     bg: "#252525",
     icon: MessageSquare,
@@ -113,7 +113,7 @@ const GRAPH_NODES = [
     x: 25,
     y: 48,
     mx: 74,
-    my: 8,
+    my: 16,
     shape: "circle",
     bg: "#E96A1D",
     icon: Compass,
@@ -125,7 +125,7 @@ const GRAPH_NODES = [
     x: 40,
     y: 48,
     mx: 74,
-    my: 22,
+    my: 38,
     shape: "square",
     bg: "#59351F",
     icon: Layers,
@@ -137,7 +137,7 @@ const GRAPH_NODES = [
     x: 54,
     y: 48,
     mx: 26,
-    my: 22,
+    my: 38,
     shape: "diamond",
     bg: "#252525",
     icon: GitBranch,
@@ -149,7 +149,7 @@ const GRAPH_NODES = [
     x: 68,
     y: 24,
     mx: 26,
-    my: 36,
+    my: 60,
     shape: "circle",
     bg: "#E96A1D",
     icon: PenTool,
@@ -161,7 +161,7 @@ const GRAPH_NODES = [
     x: 68,
     y: 72,
     mx: 74,
-    my: 36,
+    my: 60,
     shape: "square",
     bg: "#59351F",
     icon: CheckCircle2,
@@ -173,7 +173,7 @@ const GRAPH_NODES = [
     x: 83,
     y: 72,
     mx: 74,
-    my: 50,
+    my: 82,
     shape: "octagon",
     bg: "#E96A1D",
     icon: ShieldCheck,
@@ -185,7 +185,7 @@ const GRAPH_NODES = [
     x: 93,
     y: 48,
     mx: 26,
-    my: 50,
+    my: 82,
     shape: "circle",
     bg: "#252525",
     icon: Send,
@@ -209,14 +209,20 @@ const FLOW_PATHS = [
 ];
 
 const MOBILE_S_CURVE_PATH =
-  "M 104 52 L 274 52 Q 296 52 296 74 L 296 121 Q 296 143 274 143 L 126 143 Q 104 143 104 165 L 104 212 Q 104 234 126 234 L 274 234 Q 296 234 296 256 L 296 303 Q 296 325 274 325 L 104 325";
+  "M 94 64 L 244 64 Q 266 64 266 86 L 266 130 Q 266 152 244 152 L 116 152 Q 94 152 94 174 L 94 218 Q 94 240 116 240 L 244 240 Q 266 240 266 262 L 266 306 Q 266 328 244 328 L 94 328";
 
 const MOBILE_FLOW_PATHS = [
   {
     d: MOBILE_S_CURVE_PATH,
-    dur: "5.4s",
-    del: "0s",
+    dur: "5.2s",
+    begin: "0s",
     color: "#E96A1D",
+  },
+  {
+    d: MOBILE_S_CURVE_PATH,
+    dur: "5.2s",
+    begin: "-2.6s",
+    color: "#59351F",
   },
 ];
 
@@ -399,11 +405,11 @@ export function WorkflowStage() {
 
         <svg
           aria-hidden="true"
-          viewBox="0 0 400 650"
+          viewBox="0 0 360 400"
           preserveAspectRatio="none"
           className="pointer-events-none absolute inset-0 h-full w-full"
         >
-          {/* Clean rounded S-curve sequential flow across mobile rows (8% -> 22% -> 36% -> 50%) */}
+          {/* Clean rounded S-curve sequential flow across evenly spaced mobile rows (16% -> 38% -> 60% -> 82%) */}
           <path
             d={MOBILE_S_CURVE_PATH}
             stroke="#D6CEC2"
@@ -412,26 +418,21 @@ export function WorkflowStage() {
             fill="none"
           />
           <path
-            d="M 296 234 C 344 198, 344 176, 296 143"
+            d="M 266 240 C 314 206, 314 184, 266 152"
             stroke="#DFCBB8"
             strokeWidth="1.6"
             strokeDasharray="5 6"
             fill="none"
           />
           {MOBILE_FLOW_PATHS.map((fp, i) => (
-            <circle
-              key={i}
-              r="3.5"
-              fill={fp.color}
-              className="workflow-particle"
-              style={
-                {
-                  "--wp": `path("${fp.d}")`,
-                  "--wdur": fp.dur,
-                  "--wdel": fp.del,
-                } as CSSProperties
-              }
-            />
+            <circle key={i} r="3.8" fill={fp.color} className="motion-reduce:hidden">
+              <animateMotion
+                path={fp.d}
+                dur={fp.dur}
+                begin={fp.begin}
+                repeatCount="indefinite"
+              />
+            </circle>
           ))}
         </svg>
 
@@ -638,45 +639,47 @@ export function WorkflowStage() {
             </div>
           </div>
 
-          {/* Mobile Full Animated Graph + Spotlight Stage */}
-          <div className="relative h-[650px] w-full md:hidden">
-            {renderMobileLayer(true)}
+          {/* Mobile Full Animated Graph + Spotlight Stage (Dedicated Graph Canvas + Docked Stage Inspector) */}
+          <div className="md:hidden">
+            <div className="relative h-[400px] w-full overflow-hidden">
+              {renderMobileLayer(true)}
 
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-20 bg-soft-white/30 backdrop-blur-[2px] grayscale-[0.55] transition-all duration-700 ease-in-out"
-              style={{
-                WebkitMaskImage: `radial-gradient(circle 76px at ${currentFocus.mobileX}% ${currentFocus.mobileY}%, transparent 58%, #000 100%)`,
-                maskImage: `radial-gradient(circle 76px at ${currentFocus.mobileX}% ${currentFocus.mobileY}%, transparent 58%, #000 100%)`,
-              }}
-            />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-20 bg-soft-white/30 backdrop-blur-[2px] grayscale-[0.55] transition-all duration-700 ease-in-out"
+                style={{
+                  WebkitMaskImage: `radial-gradient(circle 76px at ${currentFocus.mobileX}% ${currentFocus.mobileY}%, transparent 58%, #000 100%)`,
+                  maskImage: `radial-gradient(circle 76px at ${currentFocus.mobileX}% ${currentFocus.mobileY}%, transparent 58%, #000 100%)`,
+                }}
+              />
 
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-20 bg-soft-white transition-all duration-700 ease-in-out"
-              style={{
-                clipPath: `circle(60px at ${currentFocus.mobileX}% ${currentFocus.mobileY}%)`,
-              }}
-            >
-              {renderMobileLayer(false)}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-20 bg-soft-white transition-all duration-700 ease-in-out"
+                style={{
+                  clipPath: `circle(60px at ${currentFocus.mobileX}% ${currentFocus.mobileY}%)`,
+                }}
+              >
+                {renderMobileLayer(false)}
+              </div>
+
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute z-30 h-28 w-28 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-burnt-orange shadow-[0_0_20px_rgba(233,106,29,0.28)] transition-all duration-700 ease-in-out"
+                style={{
+                  left: `${currentFocus.mobileX}%`,
+                  top: `${currentFocus.mobileY}%`,
+                }}
+              />
+
+              <div
+                aria-hidden="true"
+                className="workflow-hairline-scan-y pointer-events-none absolute inset-x-0 z-30 h-[2px] bg-gradient-to-r from-transparent via-burnt-orange to-transparent shadow-[0_0_10px_1px_rgba(233,106,29,0.38)]"
+              />
             </div>
 
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute z-30 h-28 w-28 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-burnt-orange shadow-[0_0_20px_rgba(233,106,29,0.28)] transition-all duration-700 ease-in-out"
-              style={{
-                left: `${currentFocus.mobileX}%`,
-                top: `${currentFocus.mobileY}%`,
-              }}
-            />
-
-            <div
-              aria-hidden="true"
-              className="workflow-hairline-scan pointer-events-none absolute inset-y-0 z-30 w-[2px] bg-gradient-to-b from-transparent via-burnt-orange to-transparent shadow-[0_0_10px_1px_rgba(233,106,29,0.4)]"
-            />
-
-            {/* Bottom Callout + Quick Tap Pills on Mobile */}
-            <div className="absolute inset-x-4 bottom-4 z-40 rounded-xl border-[1.5px] border-burnt-orange bg-soft-white/95 p-4 shadow-[0_14px_30px_-14px_rgba(37,37,37,0.22)] backdrop-blur-sm">
+            {/* Clean Docked Stage Inspector + Named Interactive Stage Selector */}
+            <div className="border-t border-warm-grey bg-warm-ivory/45 p-4">
               <div className="flex items-center justify-between gap-2 border-b border-warm-grey pb-2">
                 <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-burnt-orange">
                   {currentFocus.metricLeft}
@@ -685,7 +688,7 @@ export function WorkflowStage() {
                   {currentFocus.metricRight}
                 </span>
               </div>
-              <p className="mt-2 text-[13px] leading-snug text-charcoal">
+              <p className="mt-2.5 min-h-[58px] text-[13px] leading-relaxed text-charcoal">
                 <strong className="font-semibold text-burnt-orange">
                   {currentFocus.label}:
                 </strong>{" "}
@@ -700,13 +703,18 @@ export function WorkflowStage() {
                       setPaused(true);
                       setFocusIdx(idx);
                     }}
-                    className={`rounded-md py-1.5 font-mono text-[10px] font-semibold uppercase transition-colors ${
+                    className={`flex min-h-[44px] flex-col items-center justify-center rounded-lg px-1 py-1.5 transition-colors ${
                       idx === focusIdx
-                        ? "bg-burnt-orange text-soft-white"
-                        : "bg-warm-ivory text-charcoal"
+                        ? "bg-burnt-orange text-soft-white shadow-xs"
+                        : "border border-warm-grey bg-soft-white text-charcoal hover:border-burnt-orange/40"
                     }`}
                   >
-                    {stage.step}
+                    <span className="font-mono text-[9px] font-semibold leading-none opacity-80">
+                      {stage.step}
+                    </span>
+                    <span className="mt-1 text-[11px] font-semibold leading-none tracking-tight">
+                      {stage.label}
+                    </span>
                   </button>
                 ))}
               </div>

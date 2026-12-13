@@ -25,10 +25,10 @@ function InstagramIcon({ className }: { className?: string }) {
 export function Footer() {
   return (
     <footer className="bg-black text-warm-ivory border-t border-white/10">
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-10 lg:py-20">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
+      <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-10 lg:py-20">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-12 lg:gap-8">
           {/* Brand identity column featuring the original supplied logo seamlessly on #000000 */}
-          <div className="lg:col-span-4 flex flex-col items-start">
+          <div className="col-span-2 flex flex-col items-start lg:col-span-4">
             <BrandLogo variant="full-dark" className="-ml-2" />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-warm-ivory/75">
               Bringing technology, personalized education, and digital event
@@ -37,7 +37,7 @@ export function Footer() {
           </div>
 
           {/* Navigation */}
-          <div className="lg:col-span-2">
+          <div className="col-span-1 lg:col-span-2">
             <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-warm-ivory/50">
               Navigation
             </h2>
@@ -78,7 +78,7 @@ export function Footer() {
           </div>
 
           {/* Divisions */}
-          <div className="lg:col-span-3">
+          <div className="col-span-1 lg:col-span-3">
             <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-warm-ivory/50">
               Divisions
             </h2>
@@ -109,7 +109,7 @@ export function Footer() {
           </div>
 
           {/* Direct Contact & Social */}
-          <div className="lg:col-span-3">
+          <div className="col-span-2 lg:col-span-3">
             <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-warm-ivory/50">
               Connect
             </h2>

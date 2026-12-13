@@ -260,6 +260,28 @@ body {
   animation: invytra-scan-hairline 12s linear infinite;
 }
 
+@keyframes invytra-scan-hairline-y {
+  0% {
+    top: -2%;
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  38% {
+    top: 102%;
+    opacity: 1;
+  }
+  42%, 100% {
+    top: 102%;
+    opacity: 0;
+  }
+}
+
+.workflow-hairline-scan-y {
+  animation: invytra-scan-hairline-y 12s linear infinite;
+}
+
 .workflow-particle {
   offset-path: var(--wp);
   animation: invytra-iso-pulse var(--wdur, 5.5s) linear infinite;
@@ -299,6 +321,7 @@ body {
   .iso-card-rise-2,
   .iso-card-rise-3,
   .workflow-hairline-scan,
+  .workflow-hairline-scan-y,
   .workflow-particle {
     animation: none !important;
   }
