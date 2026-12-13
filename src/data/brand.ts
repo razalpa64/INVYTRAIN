@@ -11,6 +11,7 @@ export const BRAND = {
   instagramHandle: "@invytra",
   instagramHref: "https://www.instagram.com/invytra",
   logoPath: "/brand/invytra-logo.jpg",
+  markPath: "/brand/invytra-mark.png",
 } as const;
 
 export interface NavLinkItem {

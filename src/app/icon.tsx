@@ -11,10 +11,10 @@ export const size = {
 export const contentType = "image/png";
 
 export default async function Icon() {
-  const logoBuffer = await readFile(
-    path.join(process.cwd(), "public", "brand", "invytra-logo.jpg")
+  const markBuffer = await readFile(
+    path.join(process.cwd(), "public", "brand", "invytra-mark.png")
   );
-  const base64Logo = `data:image/jpeg;base64,${logoBuffer.toString("base64")}`;
+  const base64Mark = `data:image/png;base64,${markBuffer.toString("base64")}`;
 
   return new ImageResponse(
     (
@@ -31,10 +31,10 @@ export default async function Icon() {
         }}
       >
         <img
-          src={base64Logo}
+          src={base64Mark}
           alt="Invytra"
-          width={60}
-          height={60}
+          width={52}
+          height={52}
           style={{ objectFit: "contain" }}
         />
       </div>

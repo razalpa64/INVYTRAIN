@@ -10,7 +10,7 @@ interface BrandLogoProps {
 }
 
 /**
- * Renders the supplied Invytra logo asset preserving its exact original
+ * Renders the supplied Invytra logo assets preserving exact original
  * proportions and appearance without distortion or recreation.
  */
 export function BrandLogo({
@@ -48,17 +48,17 @@ export function BrandLogo({
     );
   }
 
-  // Navbar crest zooms strictly into the folded ribbon emblem of the supplied logo
+  // Navbar uses the pixel-exact cropped ribbon emblem beside crisp architectural wordmark
   const navContent = (
     <span className={`inline-flex items-center gap-3 ${className}`}>
       <span className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-black ring-1 ring-charcoal/20 shadow-xs">
         <Image
-          src={BRAND.logoPath}
-          alt="Invytra Logo"
-          width={80}
-          height={80}
+          src={BRAND.markPath}
+          alt="Invytra Ribbon Mark"
+          width={40}
+          height={40}
           priority={priority}
-          className="h-full w-full scale-[2.25] translate-y-[26%] object-contain"
+          className="h-full w-full object-contain p-1"
         />
       </span>
       <span className="flex flex-col leading-none">
