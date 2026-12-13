@@ -128,7 +128,7 @@ export default function HomePage() {
         aria-labelledby="oversized-heading"
         className="border-b border-warm-grey bg-soft-white"
       >
-        <div className="mx-auto max-w-7xl px-5 pb-10 pt-24 sm:px-8">
+        <div className="mx-auto max-w-7xl px-5 pb-8 pt-16 sm:px-8 lg:pb-10 lg:pt-24">
           <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-burnt-orange">
             Ecosystem &mdash; {BRAND.motto}
           </span>
@@ -150,11 +150,11 @@ export default function HomePage() {
               key={row.num}
               className="relative overflow-hidden border-b border-warm-grey"
             >
-              <div className="relative mx-auto grid min-h-[26rem] max-w-7xl grid-cols-1 items-center gap-8 px-5 py-16 sm:px-8 lg:grid-cols-12 lg:py-20">
+              <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-6 px-5 py-10 sm:px-8 lg:min-h-[26rem] lg:grid-cols-12 lg:gap-8 lg:py-20">
                 <div
                   aria-hidden="true"
-                  className={`pointer-events-none select-none font-display text-[5.5rem] sm:text-[7rem] font-bold leading-[0.75] tracking-[-0.08em] text-deep-brown/[0.06] lg:absolute lg:top-1/2 lg:-translate-y-1/2 lg:text-[14rem] ${
-                    row.reverse ? "lg:right-8" : "lg:left-8"
+                  className={`pointer-events-none absolute right-5 top-4 select-none font-display text-[4.5rem] font-bold leading-[0.75] tracking-[-0.08em] text-deep-brown/[0.06] sm:text-[6rem] lg:top-1/2 lg:-translate-y-1/2 lg:text-[14rem] ${
+                    row.reverse ? "lg:right-8" : "lg:right-auto lg:left-8"
                   }`}
                 >
                   {row.num}
@@ -215,7 +215,7 @@ export default function HomePage() {
       {/* SECTION 04: OUR PHILOSOPHY — 4-CARD CORNER-BADGED GRID */}
       <section
         aria-labelledby="operates-heading"
-        className="sawtooth-top bg-warm-ivory/60 py-24"
+        className="sawtooth-top bg-warm-ivory/60 py-16 sm:py-20 lg:py-24"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div>
@@ -303,7 +303,7 @@ export default function HomePage() {
       <section
         id="faq"
         aria-labelledby="homepage-faq-heading"
-        className="border-t border-warm-grey bg-soft-white py-24"
+        className="border-t border-warm-grey bg-soft-white py-16 sm:py-20 lg:py-24"
       >
         <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
           <div className="lg:sticky lg:top-24 lg:self-start">
@@ -329,7 +329,7 @@ export default function HomePage() {
 
             <Link
               href="/contact"
-              className="group mt-8 inline-flex items-center gap-4 rounded-xl border border-warm-grey bg-warm-ivory/65 py-3 pl-3 pr-5 transition-colors hover:border-burnt-orange/50"
+              className="group mt-7 flex w-full items-center gap-3.5 rounded-xl border border-warm-grey bg-warm-ivory/65 py-3 pl-3 pr-4 transition-colors hover:border-burnt-orange/50 sm:mt-8 sm:inline-flex sm:w-auto sm:gap-4 sm:pr-5"
             >
               <span className="h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-black">
                 <Image

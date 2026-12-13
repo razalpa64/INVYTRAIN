@@ -73,14 +73,14 @@ export function HeroStage() {
       aria-labelledby="hero-title"
       className="relative overflow-hidden bg-soft-white"
     >
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="relative grid min-h-[580px] items-start lg:min-h-[700px]">
-          {/* Isometric SVG Stage (Responsive framing so the 3D tower stays centered & large on mobile/tablet) */}
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-6">
+        <div className="relative grid items-start lg:min-h-[700px]">
+          {/* Desktop Isometric SVG Stage (unchanged on lg+ desktop) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none order-2 mt-2 overflow-hidden pb-6 lg:order-none lg:col-start-1 lg:row-start-1 lg:mt-0 lg:overflow-visible lg:pb-0"
+            className="pointer-events-none hidden lg:col-start-1 lg:row-start-1 lg:block"
           >
-            <div className="w-[205%] -ml-[90%] sm:w-[155%] sm:-ml-[52%] lg:ml-0 lg:w-full">
+            <div className="w-full">
               <svg
                 viewBox="0 0 1200 780"
                 fill="none"
@@ -814,15 +814,15 @@ export function HeroStage() {
           </div>
 
           {/* Foreground Left Editorial Copy (Uncrowded & cleanly aligned) */}
-          <div className="relative z-20 order-1 max-w-[520px] pt-10 lg:order-none lg:col-start-1 lg:row-start-1 lg:pt-20">
+          <div className="relative z-20 pt-8 pb-6 sm:pt-12 lg:col-start-1 lg:row-start-1 lg:max-w-[520px] lg:pt-20 lg:pb-0">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-x-8 -inset-y-6 -z-10 rounded-[36px] bg-soft-white/80 backdrop-blur-md [mask-image:radial-gradient(110%_95%_at_36%_46%,#000_58%,transparent_100%)]"
+              className="pointer-events-none absolute -inset-x-8 -inset-y-6 -z-10 hidden rounded-[36px] bg-soft-white/80 backdrop-blur-md [mask-image:radial-gradient(110%_95%_at_36%_46%,#000_58%,transparent_100%)] lg:block"
             />
 
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-warm-grey bg-warm-ivory/95 px-3.5 py-1.5 shadow-[0_1px_2px_rgba(37,37,37,0.05)]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-warm-grey bg-warm-ivory/95 px-3 py-1.5 shadow-[0_1px_2px_rgba(37,37,37,0.05)] sm:px-3.5">
               <span className="h-2 w-2 rounded-full bg-burnt-orange" />
-              <span className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-charcoal">
+              <span className="font-mono text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.16em] sm:tracking-[0.18em] text-charcoal">
                 BUILD A <span className="text-burnt-orange">BRIGHTER</span>{" "}
                 TOMORROW
               </span>
@@ -830,23 +830,27 @@ export function HeroStage() {
 
             <h1
               id="hero-title"
-              className="mt-6 font-display text-[40px] font-bold leading-[1.02] tracking-[-0.035em] text-charcoal sm:text-[56px] lg:text-[64px]"
+              className="mt-5 font-display text-[38px] font-bold leading-[1.04] tracking-[-0.035em] text-charcoal sm:mt-6 sm:text-[54px] lg:text-[64px] lg:leading-[1.02]"
             >
               Ideas deserve more than imagination
               <span className="text-burnt-orange">.</span>
             </h1>
 
-            <p className="mt-5 max-w-[40ch] text-[15px] leading-[1.68] text-muted sm:text-[16px]">
+            <p className="mt-4 max-w-[40ch] text-[15px] leading-[1.65] text-muted sm:mt-5 sm:text-[16px] sm:leading-[1.68]">
               We bring technology, creativity and learning together to create
               meaningful digital experiences.
             </p>
 
             {/* Primary Actions Row */}
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <PixelButton label="Explore Invytra" href="#divisions-showcase" />
+            <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
+              <PixelButton
+                label="Explore Invytra"
+                href="#divisions-showcase"
+                className="w-full justify-between sm:w-auto sm:justify-center"
+              />
               <Link
                 href="/work"
-                className="inline-flex h-[44px] items-center gap-1.5 rounded-lg border border-warm-grey bg-soft-white px-4 text-sm font-medium text-charcoal transition-colors hover:border-charcoal/35 hover:bg-warm-ivory"
+                className="inline-flex h-[44px] w-full items-center justify-center gap-1.5 rounded-lg border border-warm-grey bg-soft-white px-4 text-sm font-medium text-charcoal transition-colors hover:border-charcoal/35 hover:bg-warm-ivory sm:w-auto"
               >
                 <span>Discover What We Do</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -856,9 +860,9 @@ export function HeroStage() {
             {/* Clean Brand Crest Proof underneath */}
             <Link
               href="/about"
-              className="group mt-9 inline-flex items-center gap-3.5 border-t border-warm-grey pt-5"
+              className="group mt-7 inline-flex items-center gap-3.5 border-t border-warm-grey pt-5 sm:mt-9"
             >
-              <span className="h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-black ring-1 ring-charcoal/15">
+              <span className="h-11 w-11 shrink-0 overflow-hidden rounded-xl bg-black ring-1 ring-charcoal/15 sm:h-12 sm:w-12">
                 <Image
                   src={BRAND.logoPath}
                   alt="INVYTRA"
@@ -878,13 +882,87 @@ export function HeroStage() {
               </span>
             </Link>
           </div>
+
+          {/* Mobile & Tablet Architectural Card Stack (replaces shrunk microscopic SVG on < lg) */}
+          <div className="relative z-10 pb-14 lg:hidden">
+            <div className="relative overflow-hidden rounded-2xl border border-warm-grey bg-warm-ivory/65 p-4 shadow-[0_20px_44px_-28px_rgba(37,37,37,0.28)]">
+              <div
+                aria-hidden="true"
+                className="studio-grid-bg pointer-events-none absolute inset-0 opacity-60"
+              />
+
+              <div className="relative z-10 space-y-2.5">
+                <div className="flex items-center justify-between px-1 pb-1">
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-burnt-orange">
+                    Invytra Ecosystem
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-deep-brown">
+                    <span className="h-1.5 w-1.5 rounded-full bg-burnt-orange" />
+                    Active Studio
+                  </span>
+                </div>
+
+                {/* Stacked Isometric-Inspired Pillar Cards */}
+                <div className="rounded-xl border border-charcoal/10 bg-charcoal p-4 text-soft-white">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-burnt-orange">
+                      01 &middot; Learn
+                    </span>
+                    <span className="rounded-full bg-burnt-orange/20 px-2.5 py-0.5 font-mono text-[10px] text-warm-ivory">
+                      1:1 Personal Pace
+                    </span>
+                  </div>
+                  <p className="mt-1.5 font-display text-sm font-semibold">
+                    Invytra Learning — Live Online Tutoring
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-deep-brown/15 bg-deep-brown p-4 text-soft-white">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-warm-ivory/80">
+                      02 &middot; Create
+                    </span>
+                    <span className="rounded-full bg-white/15 px-2.5 py-0.5 font-mono text-[10px] text-warm-ivory">
+                      Full Code + Docs
+                    </span>
+                  </div>
+                  <p className="mt-1.5 font-display text-sm font-semibold">
+                    Invytra Projects — Websites, Apps &amp; Systems
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-burnt-orange bg-burnt-orange p-4 text-soft-white">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-warm-ivory">
+                      03 &middot; Celebrate
+                    </span>
+                    <span className="rounded-full bg-white/20 px-2.5 py-0.5 font-mono text-[10px] text-soft-white">
+                      Live Guest RSVP
+                    </span>
+                  </div>
+                  <p className="mt-1.5 font-display text-sm font-semibold">
+                    Invytra Events — Digital Invitation Hubs
+                  </p>
+                </div>
+
+                <div className="flex items-center justify-between rounded-xl border border-warm-grey bg-soft-white px-4 py-3 text-xs">
+                  <span className="font-medium text-charcoal">
+                    Azhumathi Mayam Platform
+                  </span>
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-burnt-orange">
+                    Product
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
       {/* Atmospheric bottom handoff */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-24 bg-gradient-to-b from-transparent via-[#F3EEE6]/70 to-[#F3EEE6]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-10 bg-gradient-to-b from-transparent via-[#F3EEE6]/70 to-[#F3EEE6] lg:h-24"
       />
     </section>
   );

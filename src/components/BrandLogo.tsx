@@ -65,7 +65,7 @@ export function BrandLogo({
         <span className="font-display text-[15px] font-semibold tracking-[0.22em] text-charcoal">
           INVYTRA
         </span>
-        <span className="mt-1 font-mono text-[8px] sm:text-[9px] tracking-[0.11em] sm:tracking-[0.14em] text-muted uppercase">
+        <span className="mt-1 hidden font-mono text-[9px] tracking-[0.14em] text-muted uppercase sm:block">
           Build a brighter tomorrow
         </span>
       </span>

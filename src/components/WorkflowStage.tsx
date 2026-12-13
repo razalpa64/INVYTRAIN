@@ -208,15 +208,6 @@ const FLOW_PATHS = [
   },
 ];
 
-const MOBILE_FLOW_PATHS = [
-  {
-    d: "M 104 46 L 104 132 L 296 132 L 296 276 L 104 276 L 104 384 L 296 384",
-    dur: "5.4s",
-    del: "0s",
-    color: "#E96A1D",
-  },
-];
-
 export function WorkflowStage() {
   const [focusIdx, setFocusIdx] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -386,140 +377,6 @@ export function WorkflowStage() {
     );
   }
 
-  function renderMobileLayer(interactive: boolean) {
-    return (
-      <>
-        <div
-          aria-hidden="true"
-          className="studio-grid-bg pointer-events-none absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_at_center,#000_25%,transparent_85%)]"
-        />
-
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 400 600"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 h-full w-full"
-        >
-          {/* Zig-zag connected flow path across the 4x2 mobile nodes */}
-          <path
-            d="M 104 48 L 104 132 L 296 132 L 296 48"
-            stroke="#DFCBB8"
-            strokeWidth="1.6"
-            strokeDasharray="5 6"
-            fill="none"
-          />
-          <path
-            d="M 104 48 L 104 132 L 296 132 L 296 276 L 104 276 L 104 384 L 296 384 L 296 276"
-            stroke="#D6CEC2"
-            strokeWidth="2"
-            fill="none"
-          />
-          {MOBILE_FLOW_PATHS.map((fp, i) => (
-            <circle
-              key={i}
-              r="3.5"
-              fill={fp.color}
-              className="workflow-particle"
-              style={
-                {
-                  "--wp": `path("${fp.d}")`,
-                  "--wdur": fp.dur,
-                  "--wdel": fp.del,
-                } as CSSProperties
-              }
-            />
-          ))}
-        </svg>
-
-        {GRAPH_NODES.map((node) => {
-          const Icon = node.icon;
-          const isFocused = node.focusKey === currentFocus.key;
-          const isSelectable = node.focusKey !== null;
-          const stageIndex = FOCUS_STAGES.findIndex(
-            (s) => s.key === node.focusKey
-          );
-
-          const shapeClass =
-            node.shape === "circle"
-              ? "rounded-full"
-              : node.shape === "diamond"
-              ? "rounded-lg rotate-45"
-              : "rounded-xl";
-
-          if (!interactive) {
-            return (
-              <div
-                key={`m-sharp-${node.id}`}
-                style={{ left: `${node.mx}%`, top: `${node.my}%` }}
-                className="pointer-events-none absolute -translate-x-1/2 -translate-y-6 flex flex-col items-center gap-1.5"
-              >
-                <span
-                  style={{ backgroundColor: node.bg }}
-                  className={`grid h-11 w-11 place-items-center text-soft-white shadow-sm ${shapeClass}`}
-                >
-                  <Icon
-                    className={`h-4 w-4 ${
-                      node.shape === "diamond" ? "-rotate-45" : ""
-                    }`}
-                  />
-                </span>
-                <span className="rounded-full bg-soft-white px-2 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.1em] text-charcoal ring-1 ring-warm-grey">
-                  {node.label}
-                </span>
-              </div>
-            );
-          }
-
-          return (
-            <button
-              key={`m-${node.id}`}
-              type="button"
-              disabled={!isSelectable}
-              onClick={() => {
-                if (stageIndex >= 0) {
-                  setPaused(true);
-                  setFocusIdx(stageIndex);
-                }
-              }}
-              style={{ left: `${node.mx}%`, top: `${node.my}%` }}
-              className={`absolute z-10 -translate-x-1/2 -translate-y-6 flex flex-col items-center gap-1.5 transition-transform duration-300 ${
-                isSelectable ? "cursor-pointer" : "cursor-default"
-              } ${isFocused ? "scale-105" : ""}`}
-            >
-              <span className="relative grid h-11 w-11 place-items-center">
-                <span
-                  style={{ backgroundColor: node.bg }}
-                  className={`grid h-11 w-11 place-items-center text-soft-white shadow-sm ${shapeClass}`}
-                >
-                  <Icon
-                    className={`h-4 w-4 ${
-                      node.shape === "diamond" ? "-rotate-45" : ""
-                    }`}
-                    aria-hidden="true"
-                  />
-                </span>
-                {isSelectable && (
-                  <span
-                    aria-hidden="true"
-                    className={`absolute -right-1 -top-1 h-3.5 w-3.5 rounded-full border-[3px] transition-all duration-300 ${
-                      isFocused
-                        ? "border-burnt-orange bg-soft-white scale-110 shadow-[0_0_0_4px_rgba(233,106,29,0.2)]"
-                        : "border-burnt-orange/75 bg-soft-white scale-90"
-                    }`}
-                  />
-                )}
-              </span>
-
-              <span className="rounded-full bg-soft-white/95 px-2 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.1em] text-charcoal ring-1 ring-warm-grey">
-                {node.label}
-              </span>
-            </button>
-          );
-        })}
-      </>
-    );
-  }
-
   return (
     <section
       aria-labelledby="how-invytra-works"
@@ -634,45 +491,75 @@ export function WorkflowStage() {
             </div>
           </div>
 
-          {/* Mobile Full Animated Graph + Spotlight Stage */}
-          <div className="relative h-[600px] w-full md:hidden">
-            {renderMobileLayer(true)}
-
+          {/* Mobile Clean Animated Pipeline (md:hidden — zero overlap, linear left-to-right/top-to-bottom clarity) */}
+          <div className="relative overflow-hidden p-5 md:hidden">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-20 bg-soft-white/30 backdrop-blur-[2px] grayscale-[0.55] transition-all duration-700 ease-in-out"
-              style={{
-                WebkitMaskImage: `radial-gradient(circle 62px at ${currentFocus.mobileX}% ${currentFocus.mobileY}%, transparent 60%, #000 100%)`,
-                maskImage: `radial-gradient(circle 62px at ${currentFocus.mobileX}% ${currentFocus.mobileY}%, transparent 60%, #000 100%)`,
-              }}
+              className="studio-grid-bg pointer-events-none absolute inset-0 opacity-45"
+            />
+            <div
+              aria-hidden="true"
+              className="workflow-hairline-scan pointer-events-none absolute inset-y-0 z-10 w-[2px] bg-gradient-to-b from-transparent via-burnt-orange/80 to-transparent"
             />
 
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-20 bg-soft-white transition-all duration-700 ease-in-out"
-              style={{
-                clipPath: `circle(48px at ${currentFocus.mobileX}% ${currentFocus.mobileY}%)`,
-              }}
-            >
-              {renderMobileLayer(false)}
+            {/* 4 Connected Stage Pills with Active Spotlight Ring */}
+            <div className="relative z-20">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-6 h-[2px] bg-warm-grey"
+              >
+                <div
+                  className="h-full bg-burnt-orange transition-all duration-500"
+                  style={{ width: `${(focusIdx / 3) * 100}%` }}
+                />
+              </div>
+
+              <div className="relative grid grid-cols-4 gap-2">
+                {FOCUS_STAGES.map((stage, idx) => {
+                  const active = idx === focusIdx;
+                  const node = GRAPH_NODES.find((n) => n.focusKey === stage.key);
+                  const Icon = node?.icon ?? Compass;
+                  const bg =
+                    idx === 0 || idx === 2
+                      ? "#E96A1D"
+                      : idx === 1
+                      ? "#59351F"
+                      : "#252525";
+
+                  return (
+                    <button
+                      key={stage.key}
+                      type="button"
+                      onClick={() => {
+                        setPaused(true);
+                        setFocusIdx(idx);
+                      }}
+                      aria-pressed={active}
+                      className={`flex flex-col items-center text-center transition-opacity duration-300 ${
+                        active ? "opacity-100" : "opacity-50"
+                      }`}
+                    >
+                      <span
+                        className={`relative grid h-12 w-12 place-items-center rounded-2xl text-soft-white transition-all duration-300 ${
+                          active
+                            ? "ring-2 ring-burnt-orange ring-offset-2 ring-offset-soft-white shadow-[0_0_18px_rgba(233,106,29,0.28)] scale-105"
+                            : ""
+                        }`}
+                        style={{ backgroundColor: bg }}
+                      >
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <span className="mt-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-charcoal">
+                        {stage.label}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute z-30 h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-burnt-orange shadow-[0_0_20px_rgba(233,106,29,0.28)] transition-all duration-700 ease-in-out"
-              style={{
-                left: `${currentFocus.mobileX}%`,
-                top: `${currentFocus.mobileY}%`,
-              }}
-            />
-
-            <div
-              aria-hidden="true"
-              className="workflow-hairline-scan pointer-events-none absolute inset-y-0 z-30 w-[2px] bg-gradient-to-b from-transparent via-burnt-orange to-transparent shadow-[0_0_10px_1px_rgba(233,106,29,0.4)]"
-            />
-
-            {/* Bottom Callout + Quick Tap Pills on Mobile */}
-            <div className="absolute inset-x-4 bottom-4 z-40 rounded-xl border-[1.5px] border-burnt-orange bg-soft-white/95 p-4 shadow-[0_14px_30px_-14px_rgba(37,37,37,0.22)] backdrop-blur-sm">
+            {/* Active Stage Detail Card */}
+            <div className="relative z-20 mt-6 rounded-xl border-[1.5px] border-burnt-orange bg-soft-white p-4 shadow-[0_12px_26px_-14px_rgba(37,37,37,0.2)]">
               <div className="flex items-center justify-between gap-2 border-b border-warm-grey pb-2">
                 <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-burnt-orange">
                   {currentFocus.metricLeft}
@@ -681,31 +568,12 @@ export function WorkflowStage() {
                   {currentFocus.metricRight}
                 </span>
               </div>
-              <p className="mt-2 text-[13px] leading-snug text-charcoal">
+              <p className="mt-2.5 text-[13.5px] leading-relaxed text-charcoal">
                 <strong className="font-semibold text-burnt-orange">
                   {currentFocus.label}:
                 </strong>{" "}
                 {currentFocus.summary}
               </p>
-              <div className="mt-3 grid grid-cols-4 gap-1.5">
-                {FOCUS_STAGES.map((stage, idx) => (
-                  <button
-                    key={stage.key}
-                    type="button"
-                    onClick={() => {
-                      setPaused(true);
-                      setFocusIdx(idx);
-                    }}
-                    className={`rounded-md py-1.5 font-mono text-[10px] font-semibold uppercase transition-colors ${
-                      idx === focusIdx
-                        ? "bg-burnt-orange text-soft-white"
-                        : "bg-warm-ivory text-charcoal"
-                    }`}
-                  >
-                    {stage.step}
-                  </button>
-                ))}
-              </div>
             </div>
           </div>
         </div>
