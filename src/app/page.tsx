@@ -128,7 +128,7 @@ export default function HomePage() {
         aria-labelledby="oversized-heading"
         className="border-b border-warm-grey bg-soft-white"
       >
-        <div className="mx-auto max-w-7xl px-5 pb-8 pt-16 sm:px-8 lg:pb-10 lg:pt-24">
+        <div className="mx-auto max-w-7xl px-5 pb-6 pt-12 sm:px-8 sm:pb-8 sm:pt-16 lg:pb-10 lg:pt-24">
           <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-burnt-orange">
             Ecosystem &mdash; {BRAND.motto}
           </span>

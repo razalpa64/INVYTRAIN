@@ -67,6 +67,45 @@ const DOT_GRID_COLORS = [
   "#FAF9F6", "#D8CFC2", "#E96A1D", "#FAF9F6", "#252525", "#E96A1D",
 ];
 
+const MOBILE_CORE_MATRIX = [
+  "#E96A1D", "#FAF9F6", "#59351F", "#E96A1D",
+  "#FAF9F6", "#E96A1D", "#FAF9F6", "#59351F",
+  "#59351F", "#FAF9F6", "#E96A1D", "#FAF9F6",
+];
+
+const MOBILE_STACK_LAYERS = [
+  {
+    step: "01 · LEARN",
+    title: "Live 1:1 Mentoring",
+    badge: "PERSONAL PACE",
+    href: "/learning",
+    bgClass: "bg-charcoal text-soft-white",
+    stepClass: "text-burnt-orange",
+    badgeClass: "bg-burnt-orange/25 text-warm-ivory",
+    offsetClass: "mr-4",
+  },
+  {
+    step: "02 · CREATE",
+    title: "Software & Azhumathi Mayam",
+    badge: "FULL CODE + DOCS",
+    href: "/projects",
+    bgClass: "bg-deep-brown text-soft-white",
+    stepClass: "text-[#F2A673]",
+    badgeClass: "bg-soft-white/15 text-warm-ivory",
+    offsetClass: "mx-2",
+  },
+  {
+    step: "03 · CELEBRATE",
+    title: "Bespoke Digital Event Hubs",
+    badge: "LIVE GUEST RSVP",
+    href: "/events",
+    bgClass: "bg-burnt-orange text-soft-white",
+    stepClass: "text-warm-ivory/90",
+    badgeClass: "bg-black/20 text-soft-white",
+    offsetClass: "ml-4",
+  },
+] as const;
+
 export function HeroStage() {
   return (
     <section
@@ -75,16 +114,131 @@ export function HeroStage() {
     >
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <div className="relative grid items-start lg:min-h-[700px]">
-          {/* Isometric SVG Stage (Responsive framing so the 3D tower stays centered & crisp on mobile/tablet) */}
+          {/* Mobile Purpose-Crafted Architectural Stack (Zero blurry SVG keyhole or tilted micro-text) */}
+          <div className="order-2 mt-6 pb-8 lg:hidden">
+            <div className="studio-grid-bg relative overflow-hidden rounded-2xl border border-warm-grey bg-warm-ivory/70 p-4 shadow-[0_24px_50px_-34px_rgba(37,37,37,0.28)]">
+              <div className="mb-3 flex items-center justify-between border-b border-warm-grey/80 pb-2.5">
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-deep-brown">
+                  Invytra Architecture
+                </span>
+                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-burnt-orange">
+                  <span className="h-1.5 w-1.5 rounded-full bg-burnt-orange" />
+                  3 Divisions
+                </span>
+              </div>
+
+              {/* Three Layered Deliverable Cards */}
+              <div className="space-y-2">
+                {MOBILE_STACK_LAYERS.map((layer) => (
+                  <Link
+                    key={layer.step}
+                    href={layer.href}
+                    className={`flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 shadow-[0_8px_20px_-10px_rgba(37,37,37,0.45)] transition-transform active:scale-[0.99] ${layer.bgClass} ${layer.offsetClass}`}
+                  >
+                    <div className="min-w-0">
+                      <span
+                        className={`block font-mono text-[9.5px] font-semibold uppercase tracking-[0.14em] ${layer.stepClass}`}
+                      >
+                        {layer.step}
+                      </span>
+                      <span className="mt-0.5 block truncate font-display text-[13.5px] font-semibold tracking-tight">
+                        {layer.title}
+                      </span>
+                    </div>
+                    <span
+                      className={`shrink-0 rounded-full px-2 py-0.5 font-mono text-[8.5px] font-semibold uppercase tracking-[0.08em] ${layer.badgeClass}`}
+                    >
+                      {layer.badge}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+
+              {/* Animated Signal Conduits Flowing Down Into Core Hub */}
+              <div
+                aria-hidden="true"
+                className="mx-auto grid h-7 w-44 grid-cols-3 place-items-center"
+              >
+                <div className="relative h-full w-[1.5px] overflow-hidden bg-charcoal/20">
+                  <span
+                    className="mobile-rail-drop absolute left-[-1.5px] top-0 h-2 w-[4.5px] rounded-full bg-charcoal"
+                    style={{ "--rdur": "2.2s", "--rdel": "0s" } as CSSProperties}
+                  />
+                </div>
+                <div className="relative h-full w-[1.5px] overflow-hidden bg-burnt-orange/30">
+                  <span
+                    className="mobile-rail-drop absolute left-[-1.5px] top-0 h-2 w-[4.5px] rounded-full bg-burnt-orange"
+                    style={{ "--rdur": "2.2s", "--rdel": "-0.7s" } as CSSProperties}
+                  />
+                </div>
+                <div className="relative h-full w-[1.5px] overflow-hidden bg-deep-brown/25">
+                  <span
+                    className="mobile-rail-drop absolute left-[-1.5px] top-0 h-2 w-[4.5px] rounded-full bg-deep-brown"
+                    style={{ "--rdur": "2.2s", "--rdel": "-1.4s" } as CSSProperties}
+                  />
+                </div>
+              </div>
+
+              {/* Obsidian Core Hub Module */}
+              <Link
+                href="/about"
+                className="relative flex items-center justify-between gap-3 overflow-hidden rounded-xl border border-white/10 bg-[#0A0A0A] p-3.5 text-warm-ivory shadow-[0_14px_30px_-14px_rgba(10,10,10,0.65)]"
+              >
+                <span
+                  aria-hidden="true"
+                  className="mobile-hub-scan pointer-events-none absolute top-0 left-0 h-[1.5px] w-16 bg-gradient-to-r from-transparent via-burnt-orange to-transparent"
+                />
+                <div className="flex min-w-0 items-center gap-3">
+                  <span className="h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-black ring-1 ring-white/15">
+                    <Image
+                      src={BRAND.markPath}
+                      alt="INVYTRA"
+                      width={40}
+                      height={40}
+                      priority
+                      className="h-full w-full object-contain p-1"
+                    />
+                  </span>
+                  <div className="min-w-0">
+                    <span className="block font-display text-xs font-bold tracking-[0.16em] text-soft-white">
+                      {BRAND.name}
+                    </span>
+                    <span className="mt-0.5 block truncate font-mono text-[9.5px] uppercase tracking-[0.12em] text-warm-ivory/65">
+                      {BRAND.motto}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Architectural Signal Dot Grid */}
+                <div
+                  aria-hidden="true"
+                  className="grid shrink-0 grid-cols-4 gap-1 rounded-lg bg-white/[0.04] p-2 ring-1 ring-white/10"
+                >
+                  {MOBILE_CORE_MATRIX.map((color, idx) => (
+                    <span
+                      key={idx}
+                      className="h-1.5 w-1.5 rounded-full"
+                      style={{
+                        backgroundColor: color,
+                        opacity: idx % 2 === 0 ? 0.92 : 0.48,
+                      }}
+                    />
+                  ))}
+                </div>
+              </Link>
+            </div>
+          </div>
+
+          {/* Desktop Isometric SVG Stage (100% unchanged visual architecture) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none order-2 mx-auto mt-1 aspect-[490/620] w-full max-w-[420px] overflow-hidden [mask-image:linear-gradient(to_right,transparent_0%,black_7%,black_96%,transparent_100%)] lg:order-none lg:col-start-1 lg:row-start-1 lg:mx-0 lg:mt-0 lg:aspect-auto lg:max-w-none lg:overflow-visible lg:[mask-image:none]"
+            className="pointer-events-none hidden lg:col-start-1 lg:row-start-1 lg:block lg:overflow-visible"
           >
-            <div className="-ml-[121%] -mt-[8%] w-[245%] lg:m-0 lg:w-full">
+            <div className="w-full">
               <svg
                 viewBox="0 0 1200 780"
                 fill="none"
-                className="h-auto w-full overflow-hidden lg:overflow-visible"
+                className="h-auto w-full overflow-visible"
               >
               <defs>
                 <radialGradient id="isoShadow" cx="50%" cy="50%" r="50%">
@@ -857,10 +1011,10 @@ export function HeroStage() {
               </Link>
             </div>
 
-            {/* Clean Brand Crest Proof underneath */}
+            {/* Clean Brand Crest Proof underneath (Desktop only; mobile renders full Obsidian Core Hub directly below) */}
             <Link
               href="/about"
-              className="group mt-5 inline-flex items-center gap-3.5 border-t border-warm-grey pt-4 sm:mt-7 sm:pt-5 lg:mt-9"
+              className="group mt-9 hidden items-center gap-3.5 border-t border-warm-grey pt-5 lg:inline-flex"
             >
               <span className="h-11 w-11 shrink-0 overflow-hidden rounded-xl bg-black ring-1 ring-charcoal/15 lg:h-12 lg:w-12">
                 <Image

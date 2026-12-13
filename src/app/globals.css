@@ -282,6 +282,43 @@ body {
   animation: invytra-scan-hairline-y 12s linear infinite;
 }
 
+@keyframes invytra-rail-drop {
+  0% {
+    transform: translateY(-6px);
+    opacity: 0;
+  }
+  20%, 80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(28px);
+    opacity: 0;
+  }
+}
+
+@keyframes invytra-hub-scan {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  20%, 80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(340%);
+    opacity: 0;
+  }
+}
+
+.mobile-rail-drop {
+  animation: invytra-rail-drop var(--rdur, 2.4s) linear infinite;
+  animation-delay: var(--rdel, 0s);
+}
+
+.mobile-hub-scan {
+  animation: invytra-hub-scan 4.2s ease-in-out infinite;
+}
+
 .workflow-particle {
   offset-path: var(--wp);
   animation: invytra-iso-pulse var(--wdur, 5.5s) linear infinite;
@@ -322,7 +359,9 @@ body {
   .iso-card-rise-3,
   .workflow-hairline-scan,
   .workflow-hairline-scan-y,
-  .workflow-particle {
+  .workflow-particle,
+  .mobile-rail-drop,
+  .mobile-hub-scan {
     animation: none !important;
   }
   .iso-card-group-a {
