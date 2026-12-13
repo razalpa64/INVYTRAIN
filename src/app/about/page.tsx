@@ -57,7 +57,7 @@ export default function AboutPage() {
                     className="h-auto w-52 object-contain"
                   />
                 </div>
-                <div className="mt-4 grid grid-cols-6 gap-2">
+                <div className="mt-4 grid grid-cols-3 gap-2.5 sm:grid-cols-6 sm:gap-2">
                   {PALETTE_SWATCHES.map((swatch) => (
                     <div key={swatch.hex} className="text-center">
                       <div

@@ -153,7 +153,7 @@ export default function HomePage() {
               <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-6 px-5 py-10 sm:px-8 lg:min-h-[26rem] lg:grid-cols-12 lg:gap-8 lg:py-20">
                 <div
                   aria-hidden="true"
-                  className={`pointer-events-none absolute right-5 top-4 select-none font-display text-[4.5rem] font-bold leading-[0.75] tracking-[-0.08em] text-deep-brown/[0.06] sm:text-[6rem] lg:top-1/2 lg:-translate-y-1/2 lg:text-[14rem] ${
+                  className={`pointer-events-none absolute right-5 top-4 select-none font-display text-[4.5rem] font-bold leading-[0.75] tracking-[-0.08em] text-deep-brown/[0.06] opacity-60 sm:text-[6rem] lg:top-1/2 lg:-translate-y-1/2 lg:text-[14rem] lg:opacity-100 ${
                     row.reverse ? "lg:right-8" : "lg:right-auto lg:left-8"
                   }`}
                 >
@@ -161,7 +161,7 @@ export default function HomePage() {
                 </div>
 
                 <div
-                  className={`relative z-10 lg:col-span-5 ${
+                  className={`relative z-10 pr-14 lg:col-span-5 lg:pr-0 ${
                     row.reverse
                       ? "lg:col-start-8 lg:order-2"
                       : "lg:col-start-2 lg:order-1"
@@ -367,8 +367,8 @@ export default function HomePage() {
           <div className="divide-y divide-warm-grey border-y border-warm-grey">
             {FAQS.map((item) => (
               <details key={item.q} className="group">
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-left [&::-webkit-details-marker]:hidden">
-                  <span className="text-lg font-semibold leading-snug text-charcoal transition-colors group-hover:text-burnt-orange">
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-4 py-5 text-left sm:gap-6 [&::-webkit-details-marker]:hidden">
+                  <span className="text-base font-semibold leading-snug text-charcoal transition-colors group-hover:text-burnt-orange sm:text-lg">
                     {item.q}
                   </span>
                   <ChevronDown
@@ -376,7 +376,7 @@ export default function HomePage() {
                     aria-hidden="true"
                   />
                 </summary>
-                <div className="pb-6 pr-8 text-[15px] leading-relaxed text-muted">
+                <div className="pb-6 pr-2 text-[15px] leading-relaxed text-muted sm:pr-8">
                   {item.a}
                 </div>
               </details>

@@ -43,7 +43,7 @@ const FOCUS_STAGES: FocusStageSpec[] = [
     nodeX: 25,
     nodeY: 48,
     mobileX: 74,
-    mobileY: 9,
+    mobileY: 8,
     calloutStyle: { left: "4%", top: "68%" },
     arrowPath: "M 250 280 Q 242 296 218 306",
   },
@@ -58,7 +58,7 @@ const FOCUS_STAGES: FocusStageSpec[] = [
     nodeX: 40,
     nodeY: 48,
     mobileX: 74,
-    mobileY: 25,
+    mobileY: 22,
     calloutStyle: { left: "15%", top: "6%" },
     arrowPath: "M 400 152 Q 392 128 372 118",
   },
@@ -73,7 +73,7 @@ const FOCUS_STAGES: FocusStageSpec[] = [
     nodeX: 68,
     nodeY: 24,
     mobileX: 26,
-    mobileY: 41,
+    mobileY: 36,
     calloutStyle: { left: "33%", top: "6%" },
     arrowPath: "M 616 108 Q 594 104 574 104",
   },
@@ -88,7 +88,7 @@ const FOCUS_STAGES: FocusStageSpec[] = [
     nodeX: 83,
     nodeY: 72,
     mobileX: 74,
-    mobileY: 57,
+    mobileY: 50,
     calloutStyle: { left: "26%", top: "68%" },
     arrowPath: "M 766 324 Q 710 388 552 368",
   },
@@ -101,7 +101,7 @@ const GRAPH_NODES = [
     x: 9,
     y: 48,
     mx: 26,
-    my: 9,
+    my: 8,
     shape: "circle",
     bg: "#252525",
     icon: MessageSquare,
@@ -113,7 +113,7 @@ const GRAPH_NODES = [
     x: 25,
     y: 48,
     mx: 74,
-    my: 9,
+    my: 8,
     shape: "circle",
     bg: "#E96A1D",
     icon: Compass,
@@ -125,7 +125,7 @@ const GRAPH_NODES = [
     x: 40,
     y: 48,
     mx: 74,
-    my: 25,
+    my: 22,
     shape: "square",
     bg: "#59351F",
     icon: Layers,
@@ -137,7 +137,7 @@ const GRAPH_NODES = [
     x: 54,
     y: 48,
     mx: 26,
-    my: 25,
+    my: 22,
     shape: "diamond",
     bg: "#252525",
     icon: GitBranch,
@@ -149,7 +149,7 @@ const GRAPH_NODES = [
     x: 68,
     y: 24,
     mx: 26,
-    my: 41,
+    my: 36,
     shape: "circle",
     bg: "#E96A1D",
     icon: PenTool,
@@ -161,7 +161,7 @@ const GRAPH_NODES = [
     x: 68,
     y: 72,
     mx: 74,
-    my: 41,
+    my: 36,
     shape: "square",
     bg: "#59351F",
     icon: CheckCircle2,
@@ -173,7 +173,7 @@ const GRAPH_NODES = [
     x: 83,
     y: 72,
     mx: 74,
-    my: 57,
+    my: 50,
     shape: "octagon",
     bg: "#E96A1D",
     icon: ShieldCheck,
@@ -185,7 +185,7 @@ const GRAPH_NODES = [
     x: 93,
     y: 48,
     mx: 26,
-    my: 57,
+    my: 50,
     shape: "circle",
     bg: "#252525",
     icon: Send,
@@ -208,9 +208,12 @@ const FLOW_PATHS = [
   },
 ];
 
+const MOBILE_S_CURVE_PATH =
+  "M 104 52 L 274 52 Q 296 52 296 74 L 296 121 Q 296 143 274 143 L 126 143 Q 104 143 104 165 L 104 212 Q 104 234 126 234 L 274 234 Q 296 234 296 256 L 296 303 Q 296 325 274 325 L 104 325";
+
 const MOBILE_FLOW_PATHS = [
   {
-    d: "M 104 56 L 296 56 L 296 155 L 104 155 L 104 254 L 296 254 L 296 353 L 104 353",
+    d: MOBILE_S_CURVE_PATH,
     dur: "5.4s",
     del: "0s",
     color: "#E96A1D",
@@ -396,19 +399,20 @@ export function WorkflowStage() {
 
         <svg
           aria-hidden="true"
-          viewBox="0 0 400 620"
+          viewBox="0 0 400 650"
           preserveAspectRatio="none"
           className="pointer-events-none absolute inset-0 h-full w-full"
         >
-          {/* Clean S-curve sequential flow across mobile rows (9% -> 25% -> 41% -> 57%) */}
+          {/* Clean rounded S-curve sequential flow across mobile rows (8% -> 22% -> 36% -> 50%) */}
           <path
-            d="M 104 56 L 296 56 L 296 155 L 104 155 L 104 254 L 296 254 L 296 353 L 104 353"
+            d={MOBILE_S_CURVE_PATH}
             stroke="#D6CEC2"
             strokeWidth="2"
+            strokeLinecap="round"
             fill="none"
           />
           <path
-            d="M 296 254 C 350 205, 350 180, 296 155"
+            d="M 296 234 C 344 198, 344 176, 296 143"
             stroke="#DFCBB8"
             strokeWidth="1.6"
             strokeDasharray="5 6"
@@ -635,15 +639,15 @@ export function WorkflowStage() {
           </div>
 
           {/* Mobile Full Animated Graph + Spotlight Stage */}
-          <div className="relative h-[620px] w-full md:hidden">
+          <div className="relative h-[650px] w-full md:hidden">
             {renderMobileLayer(true)}
 
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 z-20 bg-soft-white/30 backdrop-blur-[2px] grayscale-[0.55] transition-all duration-700 ease-in-out"
               style={{
-                WebkitMaskImage: `radial-gradient(circle 66px at ${currentFocus.mobileX}% ${currentFocus.mobileY}%, transparent 60%, #000 100%)`,
-                maskImage: `radial-gradient(circle 66px at ${currentFocus.mobileX}% ${currentFocus.mobileY}%, transparent 60%, #000 100%)`,
+                WebkitMaskImage: `radial-gradient(circle 76px at ${currentFocus.mobileX}% ${currentFocus.mobileY}%, transparent 58%, #000 100%)`,
+                maskImage: `radial-gradient(circle 76px at ${currentFocus.mobileX}% ${currentFocus.mobileY}%, transparent 58%, #000 100%)`,
               }}
             />
 
@@ -651,7 +655,7 @@ export function WorkflowStage() {
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 z-20 bg-soft-white transition-all duration-700 ease-in-out"
               style={{
-                clipPath: `circle(54px at ${currentFocus.mobileX}% ${currentFocus.mobileY}%)`,
+                clipPath: `circle(60px at ${currentFocus.mobileX}% ${currentFocus.mobileY}%)`,
               }}
             >
               {renderMobileLayer(false)}
@@ -659,7 +663,7 @@ export function WorkflowStage() {
 
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute z-30 h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-burnt-orange shadow-[0_0_20px_rgba(233,106,29,0.28)] transition-all duration-700 ease-in-out"
+              className="pointer-events-none absolute z-30 h-28 w-28 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-burnt-orange shadow-[0_0_20px_rgba(233,106,29,0.28)] transition-all duration-700 ease-in-out"
               style={{
                 left: `${currentFocus.mobileX}%`,
                 top: `${currentFocus.mobileY}%`,

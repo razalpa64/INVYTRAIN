@@ -60,7 +60,7 @@ export function EventPreviewStudio() {
 
       {/* Simulated Event Website Viewport */}
       <div
-        className={`mt-5 rounded-2xl border p-6 transition-colors duration-300 sm:p-8 ${
+        className={`mt-5 rounded-2xl border p-4 transition-colors duration-300 sm:p-8 ${
           isDark
             ? "border-white/10 bg-charcoal text-warm-ivory"
             : "border-warm-grey bg-warm-ivory/65 text-charcoal"
@@ -72,7 +72,7 @@ export function EventPreviewStudio() {
             isDark ? "border-white/10" : "border-charcoal/10"
           }`}
         >
-          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-burnt-orange">
+          <span className="max-w-full truncate font-mono text-[10px] uppercase tracking-[0.2em] text-burnt-orange">
             celebrate.invytra.in / [custom-url]
           </span>
           <div className="flex gap-1">

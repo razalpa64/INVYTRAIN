@@ -78,13 +78,13 @@ export function HeroStage() {
           {/* Isometric SVG Stage (Responsive framing so the 3D tower stays centered & large on mobile/tablet) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none order-2 mt-2 overflow-hidden pb-12 lg:order-none lg:col-start-1 lg:row-start-1 lg:mt-0 lg:overflow-visible lg:pb-0"
+            className="pointer-events-none order-2 mt-2 overflow-hidden pb-4 lg:order-none lg:col-start-1 lg:row-start-1 lg:mt-0 lg:overflow-visible lg:pb-0"
           >
-            <div className="w-[190%] -ml-[84%] sm:w-[145%] sm:-ml-[42%] lg:ml-0 lg:w-full">
+            <div className="w-[235%] -ml-[114%] sm:w-[155%] sm:-ml-[55%] lg:ml-0 lg:w-full">
               <svg
                 viewBox="0 0 1200 780"
                 fill="none"
-                className="h-auto w-full overflow-visible"
+                className="h-auto w-full overflow-hidden lg:overflow-visible"
               >
               <defs>
                 <radialGradient id="isoShadow" cx="50%" cy="50%" r="50%">
@@ -814,15 +814,15 @@ export function HeroStage() {
           </div>
 
           {/* Foreground Left Editorial Copy (Uncrowded & cleanly aligned) */}
-          <div className="relative z-20 order-1 max-w-[520px] pt-10 lg:order-none lg:col-start-1 lg:row-start-1 lg:pt-20">
+          <div className="relative z-20 order-1 max-w-[520px] pt-8 lg:order-none lg:col-start-1 lg:row-start-1 lg:pt-20">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -inset-x-8 -inset-y-6 -z-10 rounded-[36px] bg-soft-white/80 backdrop-blur-md [mask-image:radial-gradient(110%_95%_at_36%_46%,#000_58%,transparent_100%)]"
             />
 
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-warm-grey bg-warm-ivory/95 px-3.5 py-1.5 shadow-[0_1px_2px_rgba(37,37,37,0.05)]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-warm-grey bg-warm-ivory/95 px-3 py-1.5 shadow-[0_1px_2px_rgba(37,37,37,0.05)] sm:gap-2.5 sm:px-3.5">
               <span className="h-2 w-2 rounded-full bg-burnt-orange" />
-              <span className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-charcoal">
+              <span className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-charcoal sm:text-[11px] sm:tracking-[0.18em]">
                 BUILD A <span className="text-burnt-orange">BRIGHTER</span>{" "}
                 TOMORROW
               </span>
@@ -830,23 +830,27 @@ export function HeroStage() {
 
             <h1
               id="hero-title"
-              className="mt-6 font-display text-[40px] font-bold leading-[1.02] tracking-[-0.035em] text-charcoal sm:text-[56px] lg:text-[64px]"
+              className="mt-5 font-display text-[36px] font-bold leading-[1.04] tracking-[-0.035em] text-charcoal sm:mt-6 sm:text-[54px] lg:text-[64px] lg:leading-[1.02]"
             >
               Ideas deserve more than imagination
               <span className="text-burnt-orange">.</span>
             </h1>
 
-            <p className="mt-5 max-w-[40ch] text-[15px] leading-[1.68] text-muted sm:text-[16px]">
+            <p className="mt-4 max-w-[40ch] text-[15px] leading-[1.68] text-muted sm:mt-5 sm:text-[16px]">
               We bring technology, creativity and learning together to create
               meaningful digital experiences.
             </p>
 
             {/* Primary Actions Row */}
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <PixelButton label="Explore Invytra" href="#divisions-showcase" />
+            <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
+              <PixelButton
+                label="Explore Invytra"
+                href="#divisions-showcase"
+                className="w-full justify-between sm:w-auto sm:justify-center"
+              />
               <Link
                 href="/work"
-                className="inline-flex h-[44px] items-center gap-1.5 rounded-lg border border-warm-grey bg-soft-white px-4 text-sm font-medium text-charcoal transition-colors hover:border-charcoal/35 hover:bg-warm-ivory"
+                className="inline-flex h-[44px] w-full items-center justify-center gap-1.5 rounded-lg border border-warm-grey bg-soft-white px-4 text-sm font-medium text-charcoal transition-colors hover:border-charcoal/35 hover:bg-warm-ivory sm:w-auto"
               >
                 <span>Discover What We Do</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -856,7 +860,7 @@ export function HeroStage() {
             {/* Clean Brand Crest Proof underneath */}
             <Link
               href="/about"
-              className="group mt-9 inline-flex items-center gap-3.5 border-t border-warm-grey pt-5"
+              className="group mt-7 inline-flex items-center gap-3.5 border-t border-warm-grey pt-5 lg:mt-9"
             >
               <span className="h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-black ring-1 ring-charcoal/15">
                 <Image
