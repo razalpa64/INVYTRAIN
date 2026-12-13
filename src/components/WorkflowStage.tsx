@@ -487,93 +487,109 @@ export function WorkflowStage() {
             </div>
           </div>
 
-          {/* Mobile Razor-Sharp Interactive Signal Pipeline (Zero blurry smudge blobs) */}
+          {/* Mobile Papaya Horizontal Spotlight Track + Floating Callout Card */}
           <div className="md:hidden">
-            {/* Top Status Telemetry Bar */}
-            <div className="flex items-center justify-between gap-2 border-b border-warm-grey bg-warm-ivory/50 px-4 py-3">
-              <span className="inline-flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-charcoal">
-                <span className="h-2 w-2 rounded-full bg-burnt-orange" />
-                Enquiry &rarr; Handover
-              </span>
-              <span className="rounded-full bg-soft-white px-2.5 py-0.5 font-mono text-[10px] font-semibold text-burnt-orange ring-1 ring-burnt-orange/25">
-                Stage {currentFocus.step} / 04
-              </span>
-            </div>
+            {/* Horizontal 4-Stage Spotlight Rail */}
+            <div className="studio-grid-bg relative overflow-hidden px-3 pt-7 pb-5">
+              {/* Background Track & Active Burnt Orange Signal Progress */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-[51px] h-[2px] bg-warm-grey"
+              >
+                <div
+                  className="h-full bg-burnt-orange transition-all duration-500 ease-out"
+                  style={{ width: `${(focusIdx / 3) * 100}%` }}
+                />
+              </div>
 
-            {/* Interactive Vertical Signal Track */}
-            <div className="studio-grid-bg relative space-y-2.5 p-4">
-              {FOCUS_STAGES.map((stage, idx) => {
-                const Icon = stage.icon;
-                const active = idx === focusIdx;
-                const completed = idx < focusIdx;
+              {/* Papaya Horizontal Hairline Scan */}
+              <div
+                aria-hidden="true"
+                className="workflow-hairline-scan pointer-events-none absolute inset-y-0 z-10 w-[2px] bg-gradient-to-b from-transparent via-burnt-orange to-transparent shadow-[0_0_10px_1px_rgba(233,106,29,0.4)]"
+              />
 
-                return (
-                  <button
-                    key={stage.key}
-                    type="button"
-                    aria-expanded={active}
-                    onClick={() => {
-                      setPaused(true);
-                      setFocusIdx(idx);
-                    }}
-                    className={`relative block w-full rounded-xl border p-3.5 text-left transition-all duration-300 ${
-                      active
-                        ? "border-burnt-orange bg-soft-white shadow-[0_14px_30px_-16px_rgba(233,106,29,0.35)]"
-                        : "border-warm-grey bg-soft-white/85 hover:border-charcoal/25"
-                    }`}
-                  >
-                    <div className="flex items-center gap-3">
+              {/* 4 Sharp Interactive Stage Nodes */}
+              <div className="relative z-20 grid grid-cols-4 gap-1">
+                {FOCUS_STAGES.map((stage, idx) => {
+                  const Icon = stage.icon;
+                  const active = idx === focusIdx;
+                  const completed = idx < focusIdx;
+
+                  return (
+                    <button
+                      key={stage.key}
+                      type="button"
+                      onClick={() => {
+                        setPaused(true);
+                        setFocusIdx(idx);
+                      }}
+                      className="group flex flex-col items-center focus:outline-none"
+                    >
                       <span
-                        className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl transition-all duration-300 ${
+                        className={`relative grid h-12 w-12 place-items-center rounded-2xl transition-all duration-300 ${
                           active
-                            ? "bg-burnt-orange text-soft-white ring-4 ring-burnt-orange/15"
+                            ? "scale-105 bg-burnt-orange text-soft-white ring-2 ring-burnt-orange ring-offset-4 ring-offset-soft-white shadow-[0_0_24px_rgba(233,106,29,0.3)]"
                             : completed
-                            ? "bg-deep-brown text-warm-ivory"
-                            : "bg-charcoal text-soft-white"
+                            ? "border border-deep-brown/30 bg-deep-brown text-warm-ivory opacity-85"
+                            : "border border-warm-grey bg-warm-ivory text-muted opacity-65 group-hover:opacity-100"
                         }`}
                       >
                         <Icon className="h-4 w-4" aria-hidden="true" />
                       </span>
 
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="flex items-center gap-2">
-                            <span
-                              className={`font-mono text-[10px] font-semibold ${
-                                active ? "text-burnt-orange" : "text-muted"
-                              }`}
-                            >
-                              {stage.step}
-                            </span>
-                            <span className="font-display text-[15px] font-semibold tracking-tight text-charcoal">
-                              {stage.label}
-                            </span>
-                          </span>
-                          <span
-                            className={`shrink-0 font-mono text-[10px] font-medium ${
-                              active ? "text-burnt-orange" : "text-muted"
-                            }`}
-                          >
-                            {stage.metricRight}
-                          </span>
-                        </div>
+                      <span
+                        className={`mt-2.5 block font-mono text-[9.5px] font-semibold uppercase tracking-[0.06em] transition-colors ${
+                          active ? "text-charcoal" : "text-muted"
+                        }`}
+                      >
+                        {stage.step} &middot; {stage.label}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
 
-                        {active && (
-                          <div className="mt-2.5 border-t border-warm-grey/80 pt-2.5">
-                            <p className="text-[13px] leading-relaxed text-charcoal">
-                              {stage.summary}
-                            </p>
-                            <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-warm-grey bg-warm-ivory/70 px-2.5 py-1 font-mono text-[10px] font-semibold text-deep-brown">
-                              <span className="h-1.5 w-1.5 rounded-full bg-burnt-orange" />
-                              <span>{stage.flowLabel}</span>
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  </button>
-                );
-              })}
+            {/* Crisp Active Stage Callout Card */}
+            <div className="mx-3.5 mb-4 rounded-xl border-[1.5px] border-burnt-orange bg-soft-white p-4 shadow-[0_14px_30px_-14px_rgba(37,37,37,0.18)]">
+              <div className="flex items-center justify-between gap-2 border-b border-warm-grey pb-2">
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-burnt-orange">
+                  {currentFocus.metricLeft}
+                </span>
+                <span className="font-mono text-[10px] font-semibold text-deep-brown">
+                  {currentFocus.metricRight}
+                </span>
+              </div>
+              <p className="mt-2.5 min-h-[58px] text-[13px] leading-relaxed text-charcoal">
+                <strong className="font-semibold text-burnt-orange">
+                  {currentFocus.label}:
+                </strong>{" "}
+                {currentFocus.summary}
+              </p>
+              <div className="mt-3 flex items-center justify-between border-t border-warm-grey/80 pt-2.5">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold text-deep-brown">
+                  <span className="h-1.5 w-1.5 rounded-full bg-burnt-orange" />
+                  <span>{currentFocus.flowLabel}</span>
+                </span>
+                <div className="flex items-center gap-1.5">
+                  {FOCUS_STAGES.map((stage, idx) => (
+                    <button
+                      key={stage.key}
+                      type="button"
+                      aria-label={`Select ${stage.label}`}
+                      onClick={() => {
+                        setPaused(true);
+                        setFocusIdx(idx);
+                      }}
+                      className={`h-1.5 rounded-full transition-all duration-300 ${
+                        idx === focusIdx
+                          ? "w-5 bg-burnt-orange"
+                          : "w-1.5 bg-warm-grey"
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </div>
