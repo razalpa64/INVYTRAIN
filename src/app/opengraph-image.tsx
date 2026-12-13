@@ -76,7 +76,7 @@ export default async function OpenGraphImage() {
                 color: "#5A554E",
               }}
             >
-              Learn • Create • Celebrate
+              Learn · Create · Celebrate
             </div>
           </div>
 
@@ -87,7 +87,7 @@ export default async function OpenGraphImage() {
               letterSpacing: "0.08em",
             }}
           >
-            invytra.in
+            www.invytra.in
           </div>
         </div>
 

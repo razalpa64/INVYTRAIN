@@ -14,12 +14,19 @@ import {
 import { ContactCTA } from "@/components/ContactCTA";
 import { EventPreviewStudio } from "@/components/EventPreviewStudio";
 import { Reveal } from "@/components/MotionPrimitives";
+import { BRAND } from "@/data/brand";
 
 export const metadata: Metadata = {
   title: "Invytra Events — Digital Invitations & Bespoke Event Websites",
   description:
     "Cinematic digital wedding invitations, custom event websites, interactive guest RSVP tracking, and shareable celebration galleries.",
-  alternates: { canonical: "/events" },
+  alternates: { canonical: `${BRAND.domain}/events` },
+  openGraph: {
+    url: `${BRAND.domain}/events`,
+    title: "Invytra Events — Digital Invitations & Bespoke Event Websites",
+    description:
+      "Cinematic digital wedding invitations, custom event websites, interactive guest RSVP tracking, and shareable celebration galleries.",
+  },
 };
 
 const CUSTOMIZATION_OPTIONS = [
@@ -199,6 +206,61 @@ export default function EventsPage() {
                 </Reveal>
               );
             })}
+          </div>
+
+          {/* Transparent Delivery & Package Scope Expectations */}
+          <div className="mt-14 rounded-3xl border border-warm-grey bg-warm-ivory/55 p-6 sm:p-8">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-burnt-orange">
+                  Scope &amp; Turnaround
+                </p>
+                <h3 className="mt-2 font-display text-2xl font-semibold text-charcoal">
+                  Clear formats with upfront timelines before design begins.
+                </h3>
+              </div>
+              <p className="max-w-sm text-xs leading-relaxed text-muted">
+                Exact quotes are confirmed in writing after reviewing your ceremony
+                schedule, photo volume, and custom link requirements.
+              </p>
+            </div>
+            <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+              {[
+                {
+                  tier: "Single-Ceremony Invitation",
+                  timeline: "3–5 business days",
+                  detail:
+                    "Custom editorial invitation page, event timing card, Google Maps venue pin, and WhatsApp share metadata.",
+                },
+                {
+                  tier: "Multi-Event Celebration & RSVP Hub",
+                  timeline: "5–10 business days",
+                  detail:
+                    "Full multi-day itinerary, curated story & portrait section, live guest RSVP tracking, and host summary access.",
+                },
+                {
+                  tier: "Archive & Post-Event Gallery Extension",
+                  timeline: "2–3 business days post-event",
+                  detail:
+                    "Updates your existing celebration link with curated wedding photographs and thank-you notes for guests.",
+                },
+              ].map((pkg) => (
+                <div
+                  key={pkg.tier}
+                  className="rounded-2xl border border-warm-grey bg-soft-white p-5"
+                >
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-burnt-orange">
+                    Typical turnaround &middot; {pkg.timeline}
+                  </span>
+                  <h4 className="mt-2 font-display text-lg font-semibold text-charcoal">
+                    {pkg.tier}
+                  </h4>
+                  <p className="mt-2 text-xs leading-relaxed text-muted">
+                    {pkg.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

@@ -27,7 +27,13 @@ export const metadata: Metadata = {
   title: "Contact Invytra — Projects, Learning & Events Enquiries",
   description:
     "Connect with Invytra regarding software development, 1:1 online tutoring, or digital event websites via our enquiry form, email, or WhatsApp.",
-  alternates: { canonical: "/contact" },
+  alternates: { canonical: `${BRAND.domain}/contact` },
+  openGraph: {
+    url: `${BRAND.domain}/contact`,
+    title: "Contact Invytra — Projects, Learning & Events Enquiries",
+    description:
+      "Connect with Invytra regarding software development, 1:1 online tutoring, or digital event websites via our enquiry form, email, or WhatsApp.",
+  },
 };
 
 const VALID_DIVISIONS: InquiryDivision[] = [
@@ -69,6 +75,7 @@ export default function ContactPage({
             <h1 className="mt-4 font-display text-4xl font-semibold tracking-[-0.03em] text-charcoal sm:text-5xl lg:leading-[1.08]">
               Let&apos;s talk through what you need.
             </h1>
+            <h2 className="sr-only">Direct Channels and Project Enquiry Form</h2>
             <p className="mt-5 text-base leading-relaxed text-muted">
               Whether you are scoping a software build, arranging personalized
               1:1 learning, or planning an interactive event invitation, write

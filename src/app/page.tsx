@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ChevronDown, Mail, Phone } from "lucide-react";
@@ -7,6 +8,24 @@ import { Reveal } from "@/components/MotionPrimitives";
 import { WorkflowStage } from "@/components/WorkflowStage";
 import { BRAND, DIVISIONS, PHILOSOPHY_PILLARS } from "@/data/brand";
 import { SELECTED_WORK } from "@/data/work";
+
+const HOME_DESCRIPTION =
+  "Learn · Create · Celebrate. Invytra unites personalized 1:1 tutoring (Invytra Learning), custom software and websites (Invytra Projects), and interactive digital event experiences (Invytra Events).";
+
+export const metadata: Metadata = {
+  title: "INVYTRA — Build a Brighter Tomorrow",
+  description: HOME_DESCRIPTION,
+  alternates: { canonical: BRAND.domain },
+  openGraph: {
+    url: BRAND.domain,
+    title: "INVYTRA — Build a Brighter Tomorrow",
+    description: HOME_DESCRIPTION,
+  },
+  twitter: {
+    title: "INVYTRA — Build a Brighter Tomorrow",
+    description: HOME_DESCRIPTION,
+  },
+};
 
 const OVERSIZED_SHOWCASE = [
   {
@@ -136,7 +155,7 @@ export default function HomePage() {
             id="oversized-heading"
             className="mt-3 max-w-3xl font-display text-3xl font-semibold tracking-tight leading-[1.15] text-charcoal sm:text-5xl"
           >
-            Learn. Create. Celebrate.
+            {BRAND.mottoTitleCase}
           </h2>
           <p className="mt-4 max-w-2xl text-base text-muted">
             Three specialized divisions plus our standalone student web

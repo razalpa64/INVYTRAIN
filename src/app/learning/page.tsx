@@ -11,12 +11,19 @@ import {
 } from "lucide-react";
 import { ContactCTA } from "@/components/ContactCTA";
 import { Reveal } from "@/components/MotionPrimitives";
+import { BRAND } from "@/data/brand";
 
 export const metadata: Metadata = {
   title: "Invytra Learning — Personalized 1:1 Online Education & Mentorship",
   description:
     "Live one-to-one online tutoring, STEM and coding mentorship, and personalized academic guidance shaped around each student.",
-  alternates: { canonical: "/learning" },
+  alternates: { canonical: `${BRAND.domain}/learning` },
+  openGraph: {
+    url: `${BRAND.domain}/learning`,
+    title: "Invytra Learning — Personalized 1:1 Online Education & Mentorship",
+    description:
+      "Live one-to-one online tutoring, STEM and coding mentorship, and personalized academic guidance shaped around each student.",
+  },
 };
 
 const APPROACH_PRINCIPLES = [
@@ -266,6 +273,61 @@ export default function LearningPage() {
                 </div>
               </article>
             ))}
+          </div>
+
+          {/* Curriculum Support, Mentor Vetting & Transparent Scheduling Models */}
+          <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <div className="rounded-3xl border border-warm-grey bg-soft-white p-6 sm:p-8 lg:col-span-7">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-burnt-orange">
+                Supported Curricula &amp; Mentor Standards
+              </p>
+              <h3 className="mt-2 font-display text-2xl font-semibold text-charcoal">
+                Matched by subject depth and clarity of explanation.
+              </h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-muted">
+                Every learner is paired with a vetted subject specialist selected
+                for live problem-solving clarity, conceptual patience, and regular
+                parent progress check-ins—never scripted slides.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {[
+                  "CBSE",
+                  "ICSE / ISC",
+                  "Kerala & State Syllabi",
+                  "IGCSE / IB Support",
+                  "Undergraduate STEM & Coding",
+                  "Python · Web · Logic Foundations",
+                ].map((board) => (
+                  <span
+                    key={board}
+                    className="rounded-full border border-warm-grey bg-warm-ivory px-3 py-1 font-mono text-[11px] text-charcoal"
+                  >
+                    {board}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="rounded-3xl border border-warm-grey bg-soft-white p-6 sm:p-8 lg:col-span-5">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-burnt-orange">
+                Session &amp; Pricing Structure
+              </p>
+              <h3 className="mt-2 font-display text-2xl font-semibold text-charcoal">
+                Flexible pacing without batch lock-in.
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-sm text-muted">
+                <li>
+                  <strong className="text-charcoal">Diagnostic Start:</strong>{" "}
+                  Confirm level, syllabus gaps, and tutor fit before committing to
+                  weekly blocks.
+                </li>
+                <li>
+                  <strong className="text-charcoal">Hourly &amp; Monthly Plans:</strong>{" "}
+                  Fees are scoped clearly by grade level and weekly hours and
+                  confirmed in writing up front.
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>

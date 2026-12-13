@@ -1,16 +1,23 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Check, Code2, Cpu, FileCode2, Globe } from "lucide-react";
+import { ArrowUpRight, Check, Code2, Cpu, ExternalLink, FileCode2, Globe } from "lucide-react";
 import { ContactCTA } from "@/components/ContactCTA";
 import { Reveal } from "@/components/MotionPrimitives";
+import { BRAND } from "@/data/brand";
 import { SELECTED_WORK } from "@/data/work";
 
 export const metadata: Metadata = {
   title: "Invytra Projects — Websites, Applications & Software Engineering",
   description:
     "Custom websites, full-stack web and mobile applications, SaaS MVPs, and structured academic software engineering with documentation and walkthroughs.",
-  alternates: { canonical: "/projects" },
+  alternates: { canonical: `${BRAND.domain}/projects` },
+  openGraph: {
+    url: `${BRAND.domain}/projects`,
+    title: "Invytra Projects — Websites, Applications & Software Engineering",
+    description:
+      "Custom websites, full-stack web and mobile applications, SaaS MVPs, and structured academic software engineering with documentation and walkthroughs.",
+  },
 };
 
 const PROJECT_DELIVERABLES = [
@@ -330,13 +337,76 @@ export default function ProjectsPage() {
                   </ul>
                 </div>
 
-                {item.placeholderNote && (
-                  <p className="mt-6 rounded-xl border border-warm-grey bg-soft-white px-4 py-3 font-mono text-[11px] leading-relaxed text-muted">
-                    [Editable Slot] {item.placeholderNote}
-                  </p>
+                {item.liveUrl && (
+                  <div className="mt-6 border-t border-warm-grey pt-4">
+                    <a
+                      href={item.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-burnt-orange hover:underline"
+                    >
+                      <span>Visit live product at {item.liveUrl.replace("https://", "")}</span>
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  </div>
                 )}
               </article>
             ))}
+          </div>
+
+          {/* Transparent Engagement Models & Timelines */}
+          <div className="mt-12 rounded-3xl border border-warm-grey bg-warm-ivory/50 p-6 sm:p-8">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-burnt-orange">
+                  Engagement Scope &amp; Timelines
+                </p>
+                <h3 className="mt-2 font-display text-2xl font-semibold text-charcoal">
+                  Fixed-scope written proposals &amp; milestone delivery.
+                </h3>
+              </div>
+              <p className="max-w-sm text-xs leading-relaxed text-muted">
+                Every build begins with a clear milestone schedule and written
+                pricing aligned to feature complexity.
+              </p>
+            </div>
+            <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+              {[
+                {
+                  scope: "Academic & Capstone Systems",
+                  timeline: "1–2 weeks typical",
+                  detail:
+                    "Clean modular implementation, schema diagrams, setup instructions, and live code/viva walkthrough.",
+                },
+                {
+                  scope: "Brand & Studio Websites",
+                  timeline: "1–3 weeks typical",
+                  detail:
+                    "Custom Next.js design & build, technical SEO metadata, mobile responsiveness, and deployment.",
+                },
+                {
+                  scope: "Full-Stack Web / Mobile MVPs",
+                  timeline: "3–8 weeks typical",
+                  detail:
+                    "Authentication, database modeling, API integration, staged QA milestones, and full repository handover.",
+                },
+              ].map((tier) => (
+                <div
+                  key={tier.scope}
+                  className="rounded-2xl border border-warm-grey bg-soft-white p-5"
+                >
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-burnt-orange">
+                    {tier.timeline}
+                  </span>
+                  <h4 className="mt-2 font-display text-lg font-semibold text-charcoal">
+                    {tier.scope}
+                  </h4>
+                  <p className="mt-2 text-xs leading-relaxed text-muted">
+                    {tier.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

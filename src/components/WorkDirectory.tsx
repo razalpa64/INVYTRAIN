@@ -75,7 +75,7 @@ export function WorkDirectory() {
                 <span className="rounded-full border border-warm-grey bg-warm-ivory px-3 py-0.5 font-mono text-[10px] text-charcoal">
                   {item.verificationStatus === "verified-product"
                     ? "Live Invytra Product"
-                    : "Reference Architecture"}
+                    : "Invytra Offering"}
                 </span>
               </div>
 
@@ -112,12 +112,6 @@ export function WorkDirectory() {
                   </span>
                 ))}
               </div>
-
-              {item.placeholderNote && (
-                <p className="mt-5 rounded-xl border border-warm-grey bg-warm-ivory/60 px-4 py-3 font-mono text-[11px] leading-relaxed text-muted">
-                  [Editable Placeholder] {item.placeholderNote}
-                </p>
-              )}
 
               <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3">
                 {item.liveUrl && (

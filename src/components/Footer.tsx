@@ -31,8 +31,11 @@ export function Footer() {
           <div className="col-span-2 flex flex-col items-start lg:col-span-4">
             <BrandLogo variant="full-dark" className="-ml-2" />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-warm-ivory/75">
-              Bringing technology, personalized education, and digital event
-              craft together under one disciplined studio.
+              {BRAND.mottoTitleCase}. Technology, personalized education, and
+              digital event craft under one disciplined studio.
+            </p>
+            <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-warm-ivory/50">
+              {BRAND.region}
             </p>
           </div>
 

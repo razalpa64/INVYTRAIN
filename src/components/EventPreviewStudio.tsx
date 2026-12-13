@@ -23,10 +23,10 @@ export function EventPreviewStudio() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-warm-grey pb-4">
         <div>
           <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-burnt-orange">
-            Interactive Demo Preview
+            Live Demo Preview
           </span>
           <p className="text-xs text-muted">
-            Switch theme or test guest flows below (sample placeholder content)
+            Interactive sample invitation — switch theme or test guest flows
           </p>
         </div>
 
@@ -73,7 +73,7 @@ export function EventPreviewStudio() {
           }`}
         >
           <span className="max-w-full truncate font-mono text-[10px] uppercase tracking-[0.2em] text-burnt-orange">
-            celebrate.invytra.in / [custom-url]
+            celebrate.invytra.in/aarav-and-diya
           </span>
           <div className="flex gap-1">
             {(
@@ -105,11 +105,11 @@ export function EventPreviewStudio() {
         {tab === "invitation" && (
           <div className="py-8 text-center">
             <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-burnt-orange">
-              Digital Invitation Specimen
+              Live Demo Invitation Specimen
             </p>
-            <h3 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-              [Host / Couple Names]
-            </h3>
+            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+              Aarav &amp; Diya
+            </h2>
             <p
               className={`mx-auto mt-3 max-w-md text-sm leading-relaxed ${
                 isDark ? "text-warm-ivory/75" : "text-muted"
@@ -128,7 +128,7 @@ export function EventPreviewStudio() {
                 }`}
               >
                 <Calendar className="h-3.5 w-3.5 text-burnt-orange" aria-hidden="true" />
-                <span>[Event Date & Countdown]</span>
+                <span>December 19, 2026 &middot; 6:00 PM</span>
               </span>
               <span
                 className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 ${
@@ -138,7 +138,7 @@ export function EventPreviewStudio() {
                 }`}
               >
                 <MapPin className="h-3.5 w-3.5 text-burnt-orange" aria-hidden="true" />
-                <span>[Venue & Map Pin]</span>
+                <span>Taj Malabar Courtyard, Kochi</span>
               </span>
             </div>
 
@@ -156,24 +156,24 @@ export function EventPreviewStudio() {
 
         {tab === "itinerary" && (
           <div className="py-5 space-y-3">
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-burnt-orange">
-              Multi-Session Schedule
-            </p>
+            <h2 className="font-mono text-[10px] uppercase tracking-[0.18em] text-burnt-orange">
+              Multi-Session Sample Schedule
+            </h2>
             {[
               {
                 time: "Day 01 // Evening",
-                title: "[Welcome / Reception Ceremony]",
-                place: "[Venue Hall & Dress Code Note]",
+                title: "Welcome Dinner & Sangeet",
+                place: "Waterfront Pavilion • Festive Attire",
               },
               {
                 time: "Day 02 // Morning",
-                title: "[Main Ceremony & Blessing]",
-                place: "[Main Courtyard • Google Maps Link]",
+                title: "Wedding Ceremony & Muhurtham",
+                place: "Heritage Courtyard • Map Pin Included",
               },
               {
                 time: "Day 02 // Afternoon",
-                title: "[Celebration Lunch & Portraits]",
-                place: "[Garden Pavilion]",
+                title: "Reception Banquet & Portraits",
+                place: "Palm Lawn Pavilion • 1:00 PM",
               },
             ].map((slot) => (
               <div
@@ -205,9 +205,9 @@ export function EventPreviewStudio() {
         {tab === "rsvp" && (
           <div className="py-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-burnt-orange">
+              <h2 className="font-mono text-[10px] uppercase tracking-[0.18em] text-burnt-orange">
                 Interactive Guest RSVP Demo
-              </p>
+              </h2>
               <span
                 className={`inline-flex items-center gap-1 text-xs ${
                   isDark ? "text-warm-ivory/70" : "text-muted"

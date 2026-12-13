@@ -804,7 +804,7 @@ export function HeroStage() {
       className="relative overflow-hidden bg-soft-white"
     >
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="relative grid items-start lg:min-h-[700px]">
+        <div className="relative grid items-start lg:min-h-[620px]">
           {/* Mobile Real 3D Papaya Isometric Tower (Crisply framed viewBox with feathered incoming rails) */}
           <div
             aria-hidden="true"
@@ -819,14 +819,14 @@ export function HeroStage() {
             </svg>
           </div>
 
-          {/* Desktop Isometric SVG Stage (100% unchanged visual architecture) */}
+          {/* Desktop Isometric SVG Stage */}
           <div
             aria-hidden="true"
             className="pointer-events-none hidden lg:col-start-1 lg:row-start-1 lg:block lg:overflow-visible"
           >
             <div className="w-full">
               <svg
-                viewBox="0 0 1200 780"
+                viewBox="0 0 1200 715"
                 fill="none"
                 className="h-auto w-full overflow-visible"
               >
@@ -836,7 +836,7 @@ export function HeroStage() {
           </div>
 
           {/* Foreground Left Editorial Copy (Uncrowded & cleanly aligned) */}
-          <div className="relative z-20 order-1 max-w-[520px] pt-6 sm:pt-8 lg:order-none lg:col-start-1 lg:row-start-1 lg:pt-20">
+          <div className="relative z-20 order-1 max-w-[520px] pt-6 sm:pt-8 lg:order-none lg:col-start-1 lg:row-start-1 lg:pt-14">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -inset-x-8 -inset-y-6 -z-10 hidden rounded-[36px] bg-soft-white/80 backdrop-blur-md [mask-image:radial-gradient(110%_95%_at_36%_46%,#000_58%,transparent_100%)] lg:block"
@@ -909,7 +909,7 @@ export function HeroStage() {
       {/* Atmospheric bottom handoff */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-10 bg-gradient-to-b from-transparent via-[#F3EEE6]/70 to-[#F3EEE6] lg:h-24"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-10 bg-gradient-to-b from-transparent via-[#F3EEE6]/70 to-[#F3EEE6] lg:h-16"
       />
     </section>
   );

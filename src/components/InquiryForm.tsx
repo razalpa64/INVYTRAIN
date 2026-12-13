@@ -1,10 +1,17 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import { ArrowUpRight, CheckCircle2, Mail, MessageSquare } from "lucide-react";
 import { BRAND } from "@/data/brand";
 
 export type InquiryDivision = "projects" | "learning" | "events" | "general";
+
+interface FieldErrors {
+  name?: string;
+  email?: string;
+  message?: string;
+}
 
 const DIVISION_OPTIONS: {
   id: InquiryDivision;
@@ -18,28 +25,28 @@ const DIVISION_OPTIONS: {
     label: "Invytra Projects",
     sublabel: "Websites, apps & software systems",
     contextLabel: "Project Type & Stage",
-    contextPlaceholder: "e.g., Business website, SaaS MVP, or Final-year capstone",
+    contextPlaceholder: "e.g., Business site, MVP, or capstone",
   },
   {
     id: "learning",
     label: "Invytra Learning",
     sublabel: "1:1 tutoring & mentorship",
     contextLabel: "Student Level & Focus",
-    contextPlaceholder: "e.g., Class 10 Maths, Python coding, or University prep",
+    contextPlaceholder: "e.g., Class 10 Maths or Python 1:1",
   },
   {
     id: "events",
     label: "Invytra Events",
     sublabel: "Digital invitations & event sites",
     contextLabel: "Occasion & Target Date",
-    contextPlaceholder: "e.g., Wedding invitation hub, November 2026",
+    contextPlaceholder: "e.g., Wedding invite, Dec 2026",
   },
   {
     id: "general",
     label: "General Enquiry",
     sublabel: "Partnerships or anything else",
     contextLabel: "Topic",
-    contextPlaceholder: "e.g., Collaboration or general question",
+    contextPlaceholder: "e.g., Studio collaboration",
   },
 ];
 
@@ -58,6 +65,7 @@ export function InquiryForm({ initialDivision = "projects" }: InquiryFormProps) 
 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [submittedState, setSubmittedState] = useState<{
     divisionLabel: string;
     deliveryMode: string;
@@ -68,22 +76,39 @@ export function InquiryForm({ initialDivision = "projects" }: InquiryFormProps) 
   const selectedOption =
     DIVISION_OPTIONS.find((opt) => opt.id === division) ?? DIVISION_OPTIONS[0];
 
+  function validateForm(): FieldErrors {
+    const errors: FieldErrors = {};
+    if (name.trim().length < 2) {
+      errors.name = "Please enter your name (at least 2 characters).";
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      errors.email = "Please enter a valid email address.";
+    }
+    if (message.trim().length < 10) {
+      errors.message =
+        "Please include a short description (at least 10 characters).";
+    }
+    return errors;
+  }
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(null);
 
-    if (name.trim().length < 2) {
-      setError("Please enter your name (at least 2 characters).");
+    const validationErrors = validateForm();
+    if (Object.keys(validationErrors).length > 0) {
+      setFieldErrors(validationErrors);
+      setError("Please fix the highlighted required fields before submitting.");
+      const firstInvalidId = validationErrors.name
+        ? "contact-name"
+        : validationErrors.email
+        ? "contact-email"
+        : "contact-message";
+      document.getElementById(firstInvalidId)?.focus();
       return;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setError("Please enter a valid email address.");
-      return;
-    }
-    if (message.trim().length < 10) {
-      setError("Please include a short description (at least 10 characters).");
-      return;
-    }
+
+    setFieldErrors({});
 
     setSubmitting(true);
     try {
@@ -151,9 +176,9 @@ export function InquiryForm({ initialDivision = "projects" }: InquiryFormProps) 
         <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-burnt-orange/15 text-burnt-orange">
           <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
         </div>
-        <h3 className="mt-6 font-display text-2xl font-semibold text-charcoal">
-          Your enquiry has been prepared & validated.
-        </h3>
+        <h2 className="mt-6 font-display text-2xl font-semibold text-charcoal">
+          Your enquiry has been prepared &amp; validated.
+        </h2>
         <p className="mt-3 text-base leading-relaxed text-muted">
           Thank you, <span className="font-medium text-charcoal">{name}</span>.
           {submittedState.deliveryMode === "direct-handoff"
@@ -274,12 +299,33 @@ export function InquiryForm({ initialDivision = "projects" }: InquiryFormProps) 
               name="name"
               type="text"
               required
+              minLength={2}
               autoComplete="name"
               value={name}
-              onChange={(e) => setName(e.target.value)}
+              aria-invalid={Boolean(fieldErrors.name)}
+              aria-describedby={fieldErrors.name ? "error-contact-name" : undefined}
+              onChange={(e) => {
+                setName(e.target.value);
+                if (fieldErrors.name) {
+                  setFieldErrors((prev) => ({ ...prev, name: undefined }));
+                }
+              }}
               placeholder="Your name"
-              className="mt-2 h-12 w-full rounded-xl border border-warm-grey bg-warm-ivory/40 px-4 text-sm text-charcoal placeholder:text-muted/60 focus:border-burnt-orange focus:bg-soft-white focus:outline-none"
+              className={`mt-2 h-12 w-full rounded-xl border bg-warm-ivory/40 px-4 text-sm text-charcoal placeholder:text-muted/60 focus:bg-soft-white focus:outline-none ${
+                fieldErrors.name
+                  ? "border-burnt-orange ring-1 ring-burnt-orange/40"
+                  : "border-warm-grey focus:border-burnt-orange"
+              }`}
             />
+            {fieldErrors.name && (
+              <p
+                id="error-contact-name"
+                role="alert"
+                className="mt-1.5 text-xs font-medium text-burnt-orange"
+              >
+                {fieldErrors.name}
+              </p>
+            )}
           </div>
 
           <div>
@@ -296,10 +342,30 @@ export function InquiryForm({ initialDivision = "projects" }: InquiryFormProps) 
               required
               autoComplete="email"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              aria-invalid={Boolean(fieldErrors.email)}
+              aria-describedby={fieldErrors.email ? "error-contact-email" : undefined}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (fieldErrors.email) {
+                  setFieldErrors((prev) => ({ ...prev, email: undefined }));
+                }
+              }}
               placeholder="you@example.com"
-              className="mt-2 h-12 w-full rounded-xl border border-warm-grey bg-warm-ivory/40 px-4 text-sm text-charcoal placeholder:text-muted/60 focus:border-burnt-orange focus:bg-soft-white focus:outline-none"
+              className={`mt-2 h-12 w-full rounded-xl border bg-warm-ivory/40 px-4 text-sm text-charcoal placeholder:text-muted/60 focus:bg-soft-white focus:outline-none ${
+                fieldErrors.email
+                  ? "border-burnt-orange ring-1 ring-burnt-orange/40"
+                  : "border-warm-grey focus:border-burnt-orange"
+              }`}
             />
+            {fieldErrors.email && (
+              <p
+                id="error-contact-email"
+                role="alert"
+                className="mt-1.5 text-xs font-medium text-burnt-orange"
+              >
+                {fieldErrors.email}
+              </p>
+            )}
           </div>
         </div>
 
@@ -355,32 +421,70 @@ export function InquiryForm({ initialDivision = "projects" }: InquiryFormProps) 
             id="contact-message"
             name="message"
             required
+            minLength={10}
             rows={5}
             value={message}
-            onChange={(e) => setMessage(e.target.value)}
+            aria-invalid={Boolean(fieldErrors.message)}
+            aria-describedby={fieldErrors.message ? "error-contact-message" : undefined}
+            onChange={(e) => {
+              setMessage(e.target.value);
+              if (fieldErrors.message) {
+                setFieldErrors((prev) => ({ ...prev, message: undefined }));
+              }
+            }}
             placeholder="Share your goals, timeline, or questions. Even a few lines is enough to begin."
-            className="mt-2 w-full rounded-xl border border-warm-grey bg-warm-ivory/40 p-4 text-sm text-charcoal placeholder:text-muted/60 focus:border-burnt-orange focus:bg-soft-white focus:outline-none"
+            className={`mt-2 w-full rounded-xl border bg-warm-ivory/40 p-4 text-sm text-charcoal placeholder:text-muted/60 focus:bg-soft-white focus:outline-none ${
+              fieldErrors.message
+                ? "border-burnt-orange ring-1 ring-burnt-orange/40"
+                : "border-warm-grey focus:border-burnt-orange"
+            }`}
           />
+          {fieldErrors.message && (
+            <p
+              id="error-contact-message"
+              role="alert"
+              className="mt-1.5 text-xs font-medium text-burnt-orange"
+            >
+              {fieldErrors.message}
+            </p>
+          )}
         </div>
       </div>
 
-      {error && (
-        <p
-          role="alert"
-          className="mt-5 rounded-xl border border-burnt-orange/40 bg-burnt-orange/10 px-4 py-3 text-sm font-medium text-deep-brown"
-        >
-          {error}
-        </p>
-      )}
+      <div aria-live="polite" aria-atomic="true">
+        {error && (
+          <p
+            role="alert"
+            className="mt-5 rounded-xl border border-burnt-orange/40 bg-burnt-orange/10 px-4 py-3 text-sm font-medium text-deep-brown"
+          >
+            {error}
+          </p>
+        )}
+      </div>
 
       <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs text-muted">
-          No spam or automated drip lists. Enquiries are reviewed directly.
+        <p className="text-xs leading-relaxed text-muted">
+          Enquiries are reviewed directly with zero automated spam. By
+          submitting, you agree to our{" "}
+          <Link
+            href="/privacy-policy"
+            className="font-medium text-charcoal underline underline-offset-2 hover:text-burnt-orange"
+          >
+            Privacy Policy
+          </Link>{" "}
+          and{" "}
+          <Link
+            href="/terms-and-conditions"
+            className="font-medium text-charcoal underline underline-offset-2 hover:text-burnt-orange"
+          >
+            Terms &amp; Conditions
+          </Link>
+          .
         </p>
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-charcoal px-8 text-sm font-medium text-soft-white transition-colors hover:bg-burnt-orange disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-charcoal px-8 text-sm font-medium text-soft-white transition-colors hover:bg-burnt-orange disabled:cursor-not-allowed disabled:opacity-60"
         >
           <span>{submitting ? "Sending..." : "Submit Enquiry"}</span>
           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

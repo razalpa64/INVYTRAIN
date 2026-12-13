@@ -12,8 +12,7 @@ export interface WorkItem {
   imagePath: string;
   imageAlt: string;
   liveUrl?: string;
-  verificationStatus: "verified-product" | "capability-showcase";
-  placeholderNote?: string;
+  verificationStatus: "verified-product" | "service-blueprint";
   enquiryDivision: "projects" | "events";
 }
 
@@ -26,7 +25,7 @@ export const SELECTED_WORK: WorkItem[] = [
     summary:
       "An independent product built by Invytra giving university students structured study notes, syllabus PDFs, previous question papers, and SGPA/CGPA calculators.",
     description:
-      "Built and operated as a flagship product of Invytra (`azhumathimayam.invytra.in`), designed to remove friction from exam revision with clean academic indexing and instant credit-weighted GPA calculators across Kerala universities.",
+      "Built and operated as a flagship product of Invytra at azhumathimayam.invytra.in, designed to remove friction from exam revision with clean academic indexing and instant credit-weighted GPA calculators across Kerala universities.",
     capabilities: [
       "Organized notes, syllabus PDFs, and previous year question papers",
       "Instant SGPA & CGPA calculators (KTU, Calicut, MG, Kerala, Kannur, CUSAT)",
@@ -58,9 +57,7 @@ export const SELECTED_WORK: WorkItem[] = [
     imagePath: "/images/division-projects.jpg",
     imageAlt:
       "Editorial engineering desk representing Invytra Projects software builds",
-    verificationStatus: "capability-showcase",
-    placeholderNote:
-      "Verified Invytra Projects offering. Replace preview image with approved deployment screenshots and client attribution when published.",
+    verificationStatus: "service-blueprint",
     enquiryDivision: "projects",
   },
   {
@@ -81,9 +78,7 @@ export const SELECTED_WORK: WorkItem[] = [
     imagePath: "/images/hero-editorial.jpg",
     imageAlt:
       "Architectural stone and burnt-orange sculpture representing Invytra structural product engineering",
-    verificationStatus: "capability-showcase",
-    placeholderNote:
-      "Editable case study slot. Add verified client name, live URL, and production screenshots once cleared for portfolio display.",
+    verificationStatus: "service-blueprint",
     enquiryDivision: "projects",
   },
   {
@@ -104,9 +99,7 @@ export const SELECTED_WORK: WorkItem[] = [
     imagePath: "/images/division-events.jpg",
     imageAlt:
       "Tactile invitation stationery, burnt orange silk ribbon, and smartphone invitation preview",
-    verificationStatus: "capability-showcase",
-    placeholderNote:
-      "Interactive studio preview. Replace with published host event screenshots and custom domain links with permission.",
+    verificationStatus: "service-blueprint",
     enquiryDivision: "events",
   },
 ];

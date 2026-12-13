@@ -33,16 +33,18 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+const SITE_DESCRIPTION =
+  "Learn · Create · Celebrate. Invytra unites personalized 1:1 tutoring (Invytra Learning), custom software and websites (Invytra Projects), and interactive digital event experiences (Invytra Events).";
+
 export const metadata: Metadata = {
   metadataBase: new URL(BRAND.domain),
   title: {
     default: "INVYTRA — Build a Brighter Tomorrow",
     template: "%s | INVYTRA",
   },
-  description:
-    "Learn · Create · Celebrate. Invytra brings personalized learning (Invytra Learning), software products (Invytra Projects), and digital event craft (Invytra Events) together.",
+  description: SITE_DESCRIPTION,
   alternates: {
-    canonical: "/",
+    canonical: BRAND.domain,
   },
   openGraph: {
     type: "website",
@@ -50,14 +52,12 @@ export const metadata: Metadata = {
     url: BRAND.domain,
     siteName: "INVYTRA",
     title: "INVYTRA — Build a Brighter Tomorrow",
-    description:
-      "Software products, personalized 1:1 learning, and bespoke digital event experiences built with clarity and craft.",
+    description: SITE_DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
     title: "INVYTRA — Build a Brighter Tomorrow",
-    description:
-      "Technology, creativity, and learning united across Invytra Projects, Invytra Learning, and Invytra Events.",
+    description: SITE_DESCRIPTION,
   },
   robots: {
     index: true,

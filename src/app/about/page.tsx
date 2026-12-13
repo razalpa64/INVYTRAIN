@@ -9,7 +9,13 @@ export const metadata: Metadata = {
   title: "About Invytra — Brand Identity, Philosophy & Ecosystem",
   description:
     "Learn how Invytra brings software development, personalized 1:1 learning, and digital event craft together under one design language.",
-  alternates: { canonical: "/about" },
+  alternates: { canonical: `${BRAND.domain}/about` },
+  openGraph: {
+    url: `${BRAND.domain}/about`,
+    title: "About Invytra — Brand Identity, Philosophy & Ecosystem",
+    description:
+      "Learn how Invytra brings software development, personalized 1:1 learning, and digital event craft together under one design language.",
+  },
 };
 
 const PALETTE_SWATCHES = [
@@ -48,14 +54,19 @@ export default function AboutPage() {
             {/* Supplied Brand Identity Showcase */}
             <div className="lg:col-span-5">
               <div className="rounded-3xl border border-warm-grey bg-warm-ivory p-5">
-                <div className="flex flex-col items-center justify-center rounded-2xl bg-black p-8">
+                <div className="flex flex-col items-center justify-center rounded-2xl border border-charcoal/20 bg-black px-6 py-6 shadow-[0_14px_34px_-18px_rgba(10,10,10,0.45)]">
                   <Image
                     src={BRAND.logoPath}
                     alt="INVYTRA — Build A Brighter Tomorrow"
-                    width={260}
-                    height={260}
-                    className="h-auto w-52 object-contain"
+                    width={320}
+                    height={320}
+                    priority
+                    unoptimized
+                    className="aspect-square h-auto w-full max-w-[240px] object-contain"
                   />
+                  <span className="mt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-warm-ivory/60">
+                    Official Brand Lockup &middot; {BRAND.motto}
+                  </span>
                 </div>
                 <div className="mt-4 grid grid-cols-3 gap-2.5 sm:grid-cols-6 sm:gap-2">
                   {PALETTE_SWATCHES.map((swatch) => (
@@ -122,7 +133,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Principles & Editable Team Placeholder */}
+      {/* Principles & Studio Delivery Model */}
       <section className="border-t border-warm-grey bg-soft-white py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
@@ -134,14 +145,15 @@ export default function AboutPage() {
                 Honest expectations and direct communication.
               </h2>
 
-              <div className="mt-8 rounded-2xl border border-dashed border-charcoal/25 bg-warm-ivory/60 p-6">
+              <div className="mt-8 rounded-2xl border border-warm-grey bg-warm-ivory/65 p-6">
                 <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-deep-brown">
-                  Editable Placeholder // Leadership & Story
+                  Studio Base &amp; Delivery Model
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-muted">
-                  Founder notes, founding year, and verified team profiles can
-                  be added here once finalized—ensuring zero fabricated
-                  biographies or unverified milestones.
+                  Based in {BRAND.region}, Invytra works directly with founders,
+                  students, parents, and families through clear written scopes,
+                  direct engineer and mentor communication, and full client
+                  ownership at handover.
                 </p>
               </div>
             </div>

@@ -14,7 +14,15 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
-type FocusKey = "discover" | "plan" | "create" | "deliver";
+type FocusKey =
+  | "enquiry"
+  | "discover"
+  | "plan"
+  | "division"
+  | "create"
+  | "review"
+  | "deliver"
+  | "launch";
 
 interface FocusStageSpec {
   key: FocusKey;
@@ -31,8 +39,23 @@ interface FocusStageSpec {
   arrowPath: string;
 }
 
-const FOCUS_STAGES: FocusStageSpec[] = [
-  {
+const NODE_STAGES: Record<FocusKey, FocusStageSpec> = {
+  enquiry: {
+    key: "enquiry",
+    step: "00",
+    label: "Enquiry",
+    flowLabel: "Intake → Direct Reply",
+    summary:
+      "Share your goal via form, email, or WhatsApp—receive direct clarity on next steps with zero pushy sales funnels.",
+    metricLeft: "Intake · Direct",
+    metricRight: "Same-day response",
+    icon: MessageSquare,
+    nodeX: 9,
+    nodeY: 48,
+    calloutStyle: { left: "3%", bottom: "20px" },
+    arrowPath: "M 110 278 Q 95 256 92 238",
+  },
+  discover: {
     key: "discover",
     step: "01",
     label: "Discover",
@@ -44,10 +67,10 @@ const FOCUS_STAGES: FocusStageSpec[] = [
     icon: Compass,
     nodeX: 25,
     nodeY: 48,
-    calloutStyle: { left: "4%", top: "68%" },
-    arrowPath: "M 250 280 Q 242 296 218 306",
+    calloutStyle: { left: "4%", bottom: "20px" },
+    arrowPath: "M 218 286 Q 242 268 248 242",
   },
-  {
+  plan: {
     key: "plan",
     step: "02",
     label: "Plan",
@@ -59,10 +82,25 @@ const FOCUS_STAGES: FocusStageSpec[] = [
     icon: Layers,
     nodeX: 40,
     nodeY: 48,
-    calloutStyle: { left: "15%", top: "6%" },
-    arrowPath: "M 400 152 Q 392 128 372 118",
+    calloutStyle: { left: "15%", top: "18px" },
+    arrowPath: "M 372 130 Q 394 148 398 188",
   },
-  {
+  division: {
+    key: "division",
+    step: "02B",
+    label: "Division",
+    flowLabel: "Plan → Specialized Track",
+    summary:
+      "Routes work to Learning mentors, Projects engineers, or Events designers so every build has a focused team.",
+    metricLeft: "Routing · Specialized",
+    metricRight: "Learn · Create · Celebrate",
+    icon: GitBranch,
+    nodeX: 54,
+    nodeY: 48,
+    calloutStyle: { left: "30%", top: "18px" },
+    arrowPath: "M 515 130 Q 536 148 538 188",
+  },
+  create: {
     key: "create",
     step: "03",
     label: "Create",
@@ -74,10 +112,25 @@ const FOCUS_STAGES: FocusStageSpec[] = [
     icon: PenTool,
     nodeX: 68,
     nodeY: 24,
-    calloutStyle: { left: "33%", top: "6%" },
-    arrowPath: "M 616 108 Q 594 104 574 104",
+    calloutStyle: { left: "32%", top: "18px" },
+    arrowPath: "M 584 96 Q 622 98 654 106",
   },
-  {
+  review: {
+    key: "review",
+    step: "03B",
+    label: "Review",
+    flowLabel: "Create → QA & Refinement",
+    summary:
+      "Every milestone undergoes code, accessibility, and mobile responsiveness checks alongside structured progress checkpoints.",
+    metricLeft: "Stage 03B · Quality",
+    metricRight: "Tested on real devices",
+    icon: CheckCircle2,
+    nodeX: 68,
+    nodeY: 72,
+    calloutStyle: { left: "32%", bottom: "20px" },
+    arrowPath: "M 584 356 Q 622 350 654 332",
+  },
+  deliver: {
     key: "deliver",
     step: "04",
     label: "Deliver",
@@ -89,9 +142,31 @@ const FOCUS_STAGES: FocusStageSpec[] = [
     icon: ShieldCheck,
     nodeX: 83,
     nodeY: 72,
-    calloutStyle: { left: "26%", top: "68%" },
-    arrowPath: "M 766 324 Q 710 388 552 368",
+    calloutStyle: { left: "34%", bottom: "20px" },
+    arrowPath: "M 605 362 Q 720 380 806 340",
   },
+  launch: {
+    key: "launch",
+    step: "05",
+    label: "Launch",
+    flowLabel: "Handover → Ongoing Support",
+    summary:
+      "Smooth go-live deployment, continuous study growth, or real-time guest RSVP tracking after celebration links go out.",
+    metricLeft: "Release · Live",
+    metricRight: "Built to endure",
+    icon: Send,
+    nodeX: 93,
+    nodeY: 48,
+    calloutStyle: { left: "66%", top: "18px" },
+    arrowPath: "M 896 130 Q 922 152 928 188",
+  },
+};
+
+const FOCUS_STAGES: FocusStageSpec[] = [
+  NODE_STAGES.discover,
+  NODE_STAGES.plan,
+  NODE_STAGES.create,
+  NODE_STAGES.deliver,
 ];
 
 const GRAPH_NODES = [
@@ -100,20 +175,16 @@ const GRAPH_NODES = [
     label: "Enquiry",
     x: 9,
     y: 48,
-    mx: 26,
-    my: 16,
     shape: "circle",
     bg: "#252525",
     icon: MessageSquare,
-    focusKey: null,
+    focusKey: "enquiry" as FocusKey,
   },
   {
     id: "discover",
     label: "Discover",
     x: 25,
     y: 48,
-    mx: 74,
-    my: 16,
     shape: "circle",
     bg: "#E96A1D",
     icon: Compass,
@@ -124,8 +195,6 @@ const GRAPH_NODES = [
     label: "Plan",
     x: 40,
     y: 48,
-    mx: 74,
-    my: 38,
     shape: "square",
     bg: "#59351F",
     icon: Layers,
@@ -136,20 +205,16 @@ const GRAPH_NODES = [
     label: "Division",
     x: 54,
     y: 48,
-    mx: 26,
-    my: 38,
     shape: "diamond",
     bg: "#252525",
     icon: GitBranch,
-    focusKey: null,
+    focusKey: "division" as FocusKey,
   },
   {
     id: "create",
     label: "Create",
     x: 68,
     y: 24,
-    mx: 26,
-    my: 60,
     shape: "circle",
     bg: "#E96A1D",
     icon: PenTool,
@@ -160,20 +225,16 @@ const GRAPH_NODES = [
     label: "Review",
     x: 68,
     y: 72,
-    mx: 74,
-    my: 60,
     shape: "square",
     bg: "#59351F",
     icon: CheckCircle2,
-    focusKey: null,
+    focusKey: "review" as FocusKey,
   },
   {
     id: "deliver",
     label: "Deliver",
     x: 83,
     y: 72,
-    mx: 74,
-    my: 82,
     shape: "octagon",
     bg: "#E96A1D",
     icon: ShieldCheck,
@@ -184,12 +245,10 @@ const GRAPH_NODES = [
     label: "Launch",
     x: 93,
     y: 48,
-    mx: 26,
-    my: 82,
     shape: "circle",
     bg: "#252525",
     icon: Send,
-    focusKey: null,
+    focusKey: "launch" as FocusKey,
   },
 ] as const;
 
@@ -208,8 +267,10 @@ const FLOW_PATHS = [
   },
 ];
 
+const CYCLE_KEYS: FocusKey[] = ["discover", "plan", "create", "deliver"];
+
 export function WorkflowStage() {
-  const [focusIdx, setFocusIdx] = useState(0);
+  const [focusKey, setFocusKey] = useState<FocusKey>("discover");
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
@@ -220,13 +281,17 @@ export function WorkflowStage() {
     if (prefersReduced) return;
 
     const id = window.setInterval(() => {
-      setFocusIdx((prev) => (prev + 1) % FOCUS_STAGES.length);
-    }, 3400);
+      setFocusKey((prev) => {
+        const idx = CYCLE_KEYS.indexOf(prev);
+        return CYCLE_KEYS[(idx + 1) % CYCLE_KEYS.length];
+      });
+    }, 3600);
 
     return () => window.clearInterval(id);
   }, [paused]);
 
-  const currentFocus = FOCUS_STAGES[focusIdx] ?? FOCUS_STAGES[0];
+  const currentFocus = NODE_STAGES[focusKey] ?? NODE_STAGES.discover;
+  const activeMobileIdx = Math.max(0, CYCLE_KEYS.indexOf(focusKey));
 
   function renderDesktopLayer(interactive: boolean) {
     return (
@@ -288,10 +353,6 @@ export function WorkflowStage() {
         {GRAPH_NODES.map((node) => {
           const Icon = node.icon;
           const isFocused = node.focusKey === currentFocus.key;
-          const isSelectable = node.focusKey !== null;
-          const stageIndex = FOCUS_STAGES.findIndex(
-            (s) => s.key === node.focusKey
-          );
 
           const shapeClass =
             node.shape === "circle"
@@ -329,21 +390,20 @@ export function WorkflowStage() {
             <button
               key={node.id}
               type="button"
-              disabled={!isSelectable}
+              aria-pressed={isFocused}
               onClick={() => {
-                if (stageIndex >= 0) {
-                  setPaused(true);
-                  setFocusIdx(stageIndex);
-                }
+                setPaused(true);
+                setFocusKey(node.focusKey);
               }}
               style={{ left: `${node.x}%`, top: `${node.y}%` }}
-              className={`absolute z-10 -translate-x-1/2 -translate-y-7 flex flex-col items-center gap-2 transition-transform duration-300 ${isSelectable ? "cursor-pointer" : "cursor-default"
-                } ${isFocused ? "scale-105" : ""}`}
+              className={`group absolute z-10 -translate-x-1/2 -translate-y-7 flex cursor-pointer flex-col items-center gap-2 transition-transform duration-300 ${
+                isFocused ? "scale-105" : "hover:scale-105"
+              }`}
             >
               <span className="relative grid h-14 w-14 place-items-center">
                 <span
                   style={{ backgroundColor: node.bg }}
-                  className={`grid h-14 w-14 place-items-center text-soft-white shadow-sm ${shapeClass}`}
+                  className={`grid h-14 w-14 place-items-center text-soft-white shadow-sm ring-1 ring-black/10 transition-shadow group-hover:ring-2 group-hover:ring-burnt-orange/60 ${shapeClass}`}
                 >
                   <Icon
                     className={`h-5 w-5 ${node.shape === "diamond" ? "-rotate-45" : ""
@@ -352,18 +412,16 @@ export function WorkflowStage() {
                   />
                 </span>
 
-                {isSelectable && (
-                  <span
-                    aria-hidden="true"
-                    className={`absolute -right-1 -top-1 h-4 w-4 rounded-full border-[3.5px] transition-all duration-300 ${isFocused
-                      ? "border-burnt-orange bg-soft-white scale-110 shadow-[0_0_0_5px_rgba(233,106,29,0.22)]"
-                      : "border-burnt-orange/75 bg-soft-white scale-90"
-                      }`}
-                  />
-                )}
+                <span
+                  aria-hidden="true"
+                  className={`absolute -right-1 -top-1 h-4 w-4 rounded-full border-[3.5px] transition-all duration-300 ${isFocused
+                    ? "border-burnt-orange bg-soft-white scale-110 shadow-[0_0_0_5px_rgba(233,106,29,0.22)]"
+                    : "border-burnt-orange/75 bg-soft-white scale-90"
+                    }`}
+                />
               </span>
 
-              <span className="rounded-full bg-soft-white/95 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-charcoal ring-1 ring-warm-grey">
+              <span className="rounded-full bg-soft-white/95 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-charcoal ring-1 ring-warm-grey group-hover:ring-burnt-orange/50">
                 {node.label}
               </span>
             </button>
@@ -378,7 +436,7 @@ export function WorkflowStage() {
       aria-labelledby="how-invytra-works"
       className="border-y border-warm-grey bg-warm-ivory"
     >
-      <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-24">
+      <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:py-20">
         <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-burnt-orange">
           How It Works
         </span>
@@ -415,12 +473,12 @@ export function WorkflowStage() {
           className="relative mt-10 overflow-hidden rounded-[24px] sm:rounded-[28px] border border-warm-grey bg-soft-white shadow-[0_32px_70px_-48px_rgba(37,37,37,0.3)]"
         >
           {/* Desktop / Tablet Animated Stage */}
-          <div className="relative hidden h-[450px] w-full md:block">
+          <div className="relative hidden h-[500px] w-full md:block">
             {renderDesktopLayer(true)}
 
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-20 bg-soft-white/30 backdrop-blur-[2.5px] grayscale-[0.6] transition-all duration-700 ease-in-out"
+              className="pointer-events-none absolute inset-0 z-20 bg-soft-white/45 transition-all duration-700 ease-in-out"
               style={{
                 WebkitMaskImage: `radial-gradient(circle 86px at ${currentFocus.nodeX}% ${currentFocus.nodeY}%, transparent 62%, #000 100%)`,
                 maskImage: `radial-gradient(circle 86px at ${currentFocus.nodeX}% ${currentFocus.nodeY}%, transparent 62%, #000 100%)`,
@@ -498,7 +556,7 @@ export function WorkflowStage() {
               >
                 <div
                   className="h-full bg-burnt-orange transition-all duration-500 ease-out"
-                  style={{ width: `${(focusIdx / 3) * 100}%` }}
+                  style={{ width: `${(activeMobileIdx / 3) * 100}%` }}
                 />
               </div>
 
@@ -512,8 +570,8 @@ export function WorkflowStage() {
               <div className="relative z-20 grid grid-cols-4 gap-1">
                 {FOCUS_STAGES.map((stage, idx) => {
                   const Icon = stage.icon;
-                  const active = idx === focusIdx;
-                  const completed = idx < focusIdx;
+                  const active = stage.key === currentFocus.key;
+                  const completed = idx < activeMobileIdx;
 
                   return (
                     <button
@@ -521,7 +579,7 @@ export function WorkflowStage() {
                       type="button"
                       onClick={() => {
                         setPaused(true);
-                        setFocusIdx(idx);
+                        setFocusKey(stage.key);
                       }}
                       className="group flex flex-col items-center focus:outline-none"
                     >
@@ -572,17 +630,17 @@ export function WorkflowStage() {
                   <span>{currentFocus.flowLabel}</span>
                 </span>
                 <div className="flex items-center gap-1.5">
-                  {FOCUS_STAGES.map((stage, idx) => (
+                  {FOCUS_STAGES.map((stage) => (
                     <button
                       key={stage.key}
                       type="button"
                       aria-label={`Select ${stage.label}`}
                       onClick={() => {
                         setPaused(true);
-                        setFocusIdx(idx);
+                        setFocusKey(stage.key);
                       }}
                       className={`h-1.5 rounded-full transition-all duration-300 ${
-                        idx === focusIdx
+                        stage.key === currentFocus.key
                           ? "w-5 bg-burnt-orange"
                           : "w-1.5 bg-warm-grey"
                       }`}

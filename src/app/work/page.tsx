@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
 import { ContactCTA } from "@/components/ContactCTA";
 import { WorkDirectory } from "@/components/WorkDirectory";
+import { BRAND } from "@/data/brand";
 
 export const metadata: Metadata = {
   title: "Our Work — Systems, Platforms & Digital Experiences",
   description:
-    "Explore verified platforms and reference architectures across Invytra Projects, Invytra Learning, and Invytra Events.",
-  alternates: { canonical: "/work" },
+    "Explore verified platforms and service blueprints across Invytra Projects, Invytra Learning, and Invytra Events.",
+  alternates: { canonical: `${BRAND.domain}/work` },
+  openGraph: {
+    url: `${BRAND.domain}/work`,
+    title: "Our Work — Systems, Platforms & Digital Experiences",
+    description:
+      "Explore verified platforms and service blueprints across Invytra Projects, Invytra Learning, and Invytra Events.",
+  },
 };
 
 export default function WorkPage() {
