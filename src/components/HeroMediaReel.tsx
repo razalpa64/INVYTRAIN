@@ -6,23 +6,27 @@ import Image from "next/image";
 const HERO_SLIDES = [
   {
     src: "/images/hero-slide-studio.jpg",
-    alt: "Sunlit studio desk showing minimalist web wireframes, architectural sketches, and espresso cup",
+    alt: "Sunlit honed travertine desk with brushed-aluminum laptop, walnut notebook, brass pen, and espresso cup",
     label: "Studio Craft",
+    positionClass: "object-[74%_center] md:object-[center_62%]",
   },
   {
     src: "/images/hero-slide-craft.jpg",
-    alt: "Honed travertine engineering workstation with laptop, external monitor, and grid strategy notebook",
+    alt: "Minimal architectural studio corner with matte walnut shelving, terracotta vessel, dark display, and travertine counter",
     label: "Digital Products",
+    positionClass: "object-[74%_center] md:object-[center_62%]",
   },
   {
     src: "/images/hero-slide-atelier.jpg",
-    alt: "Golden-hour architectural corner featuring minimal tablet mockup and handmade silk-tied stationery",
+    alt: "Golden-hour travertine table with charcoal tablet stand, silk-tied cotton stationery, and ceramic stem vase",
     label: "Events & Learning",
+    positionClass: "object-[74%_center] md:object-[center_62%]",
   },
   {
     src: "/images/hero-editorial.jpg",
     alt: "Warm ivory travertine stone and burnt-orange sculptural architecture representing Invytra",
     label: "Brand Foundation",
+    positionClass: "object-center",
   },
 ] as const;
 
@@ -56,7 +60,7 @@ export function HeroMediaReel() {
             fill
             priority={idx === 0}
             sizes="(max-width: 768px) 100vw, 1440px"
-            className={`object-cover object-center transition-all duration-1000 ease-out ${
+            className={`object-cover ${slide.positionClass} transition-all duration-1000 ease-out ${
               active
                 ? "opacity-100 scale-100"
                 : "pointer-events-none opacity-0 scale-[1.035]"
