@@ -8,25 +8,29 @@ const HERO_SLIDES = [
     src: "/images/hero-slide-studio.jpg",
     alt: "Sunlit honed travertine desk with brushed-aluminum laptop, walnut notebook, brass pen, and espresso cup",
     label: "Studio Craft",
-    positionClass: "object-[74%_center] md:object-[center_62%]",
+    positionClass: "object-[78%_center] md:object-[center_62%]",
+    mobileCropClass: "max-md:scale-[1.36] max-md:origin-[97%_70%]",
   },
   {
     src: "/images/hero-slide-craft.jpg",
     alt: "Minimal architectural studio corner with matte walnut shelving, terracotta vessel, dark display, and travertine counter",
     label: "Digital Products",
-    positionClass: "object-[74%_center] md:object-[center_62%]",
+    positionClass: "object-right md:object-[center_62%]",
+    mobileCropClass: "max-md:scale-[1.34] max-md:origin-[100%_68%]",
   },
   {
     src: "/images/hero-slide-atelier.jpg",
     alt: "Golden-hour travertine table with charcoal tablet stand, silk-tied cotton stationery, and ceramic stem vase",
     label: "Events & Learning",
-    positionClass: "object-[74%_center] md:object-[center_62%]",
+    positionClass: "object-[88%_center] md:object-[center_62%]",
+    mobileCropClass: "max-md:scale-[1.26] max-md:origin-[98%_58%]",
   },
   {
     src: "/images/hero-editorial.jpg",
     alt: "Warm ivory travertine stone and burnt-orange sculptural architecture representing Invytra",
     label: "Brand Foundation",
     positionClass: "object-center",
+    mobileCropClass: "",
   },
 ] as const;
 
@@ -53,26 +57,32 @@ export function HeroMediaReel() {
       {HERO_SLIDES.map((slide, idx) => {
         const active = idx === activeIdx;
         return (
-          <Image
+          <div
             key={slide.src}
-            src={slide.src}
-            alt={slide.alt}
-            fill
-            priority={idx === 0}
-            sizes="(max-width: 768px) 100vw, 1440px"
-            className={`object-cover ${slide.positionClass} transition-all duration-1000 ease-out ${
+            className={`absolute inset-0 transition-all duration-1000 ease-out ${
               active
                 ? "opacity-100 scale-100"
                 : "pointer-events-none opacity-0 scale-[1.035]"
             }`}
-          />
+          >
+            <div className={`relative h-full w-full ${slide.mobileCropClass}`}>
+              <Image
+                src={slide.src}
+                alt={slide.alt}
+                fill
+                priority={idx === 0}
+                sizes="(max-width: 768px) 100vw, 1440px"
+                className={`object-cover ${slide.positionClass}`}
+              />
+            </div>
+          </div>
         );
       })}
 
-      {/* Subtle atmospheric contrast scrim */}
+      {/* Subtle atmospheric contrast scrim (desktop only, where bottom pills sit) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#14100D]/55 via-charcoal/15 to-transparent"
+        className="pointer-events-none absolute inset-0 hidden md:block md:bg-gradient-to-tr md:from-[#14100D]/55 md:via-charcoal/15 md:to-transparent"
       />
 
       {/* Top-right minimal MadeByShape-style reel indicators */}
