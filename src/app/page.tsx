@@ -44,33 +44,36 @@ const DIVISION_CARDS = [
     tag: "01 · LEARN — INVYTRA LEARNING",
     title: "Making education genuinely personal",
     body: "Live one-to-one online tutoring and STEM mentorship tailored around each learner's school syllabus, pace, and understanding.",
-    chips: ["CBSE · ICSE · State", "1:1 Live Mentors"],
+    chips: ["CBSE · ICSE · State · STEM", "1:1 Live Mentors", "Weekly Checkpoints"],
+    cta: "Explore Invytra Learning",
     href: "/learning",
     imagePath: DIVISIONS[0].imagePath,
     imageAlt: DIVISIONS[0].imageAlt,
-    staggered: false,
+    reverse: false,
   },
   {
     num: "02",
     tag: "02 · CREATE — INVYTRA PROJECTS",
     title: "Turning ideas into digital products",
     body: "Custom studio websites, full-stack web & mobile apps, and structured capstone software systems with walkthrough documentation.",
-    chips: ["Next.js & Full-Stack", "Full Code Ownership"],
+    chips: ["Next.js & Full-Stack", "Full Code Ownership", "Capstone & Viva Prep"],
+    cta: "Explore Invytra Projects",
     href: "/projects",
     imagePath: DIVISIONS[1].imagePath,
     imageAlt: DIVISIONS[1].imageAlt,
-    staggered: true,
+    reverse: true,
   },
   {
     num: "03",
     tag: "03 · CELEBRATE — INVYTRA EVENTS",
     title: "Creating memorable digital experiences",
     body: "Cinematic digital wedding invitations and event hubs bringing multi-ceremony schedules, venue maps, and live guest RSVPs together.",
-    chips: ["Live Guest RSVP", "Multi-Event Timelines"],
+    chips: ["Live Guest RSVP", "Multi-Event Timelines", "WhatsApp Ready"],
+    cta: "Explore Invytra Events",
     href: "/events",
     imagePath: DIVISIONS[2].imagePath,
     imageAlt: DIVISIONS[2].imageAlt,
-    staggered: false,
+    reverse: false,
   },
 ];
 
@@ -178,11 +181,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 03: THE THREE DIVISIONS — LEARN · CREATE · CELEBRATE */}
+      {/* SECTION 03: THE THREE DIVISIONS — LEARN · CREATE · CELEBRATE (Dedicated Vertical Editorial Spreads) */}
       <section
         id="divisions-showcase"
         aria-labelledby="divisions-heading"
-        className="bg-soft-white py-12 sm:py-16 lg:py-20"
+        className="scroll-mt-24 bg-soft-white py-12 sm:py-16 lg:py-20"
       >
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -200,69 +203,90 @@ export default function HomePage() {
             <ShapeButton label="Explore our work" href="/work" variant="dark" />
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-x-7 gap-y-12 md:grid-cols-3 lg:mt-14 lg:gap-x-9">
+          <div className="mt-12 space-y-8 lg:mt-14 lg:space-y-10">
             {DIVISION_CARDS.map((item) => (
               <Reveal key={item.num}>
-                <article
-                  className={`group flex flex-col ${
-                    item.staggered ? "lg:mt-10" : ""
-                  }`}
-                >
-                  {/* Seamless Sculpted Rounded Image Card (No border conflict with CornerFillet) */}
+                <article className="group grid grid-cols-1 items-center gap-7 rounded-[28px] border border-warm-grey bg-warm-ivory p-5 sm:rounded-[34px] sm:p-7 lg:grid-cols-12 lg:gap-12 lg:p-9">
+                  {/* Sculpted Full-Attention Division Visual */}
                   <Link
                     href={item.href}
-                    className="relative block aspect-[4/3] w-full overflow-hidden rounded-[24px] bg-warm-ivory sm:rounded-[28px]"
+                    className={`relative block aspect-[16/10] w-full overflow-hidden rounded-[20px] bg-soft-white sm:rounded-[26px] lg:col-span-7 ${
+                      item.reverse ? "lg:order-2" : "lg:order-1"
+                    }`}
                   >
                     <Image
                       src={item.imagePath}
                       alt={item.imageAlt}
                       fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                      sizes="(max-width: 1024px) 100vw, 58vw"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                     />
 
-                    {/* Seamless Top-Left Concave Soft-White Cutout Tag (Exact 20px / 24px radius match) */}
-                    <div className="relative z-10 inline-flex items-center gap-2 rounded-br-[20px] bg-soft-white px-4 py-2.5 sm:rounded-br-[24px] sm:px-4 sm:py-2.5">
+                    {/* Seamless Top-Left Concave Warm-Ivory Cutout Tag */}
+                    <div className="relative z-10 inline-flex items-center gap-2 rounded-br-[20px] bg-warm-ivory px-4 py-2.5 sm:rounded-br-[24px] sm:px-5 sm:py-3">
                       <CornerFillet
                         corner="tl"
-                        className="absolute left-full top-0 h-5 w-5 text-soft-white sm:h-6 sm:w-6"
+                        className="absolute left-full top-0 h-5 w-5 text-warm-ivory sm:h-6 sm:w-6"
                       />
                       <CornerFillet
                         corner="tl"
-                        className="absolute left-0 top-full h-5 w-5 text-soft-white sm:h-6 sm:w-6"
+                        className="absolute left-0 top-full h-5 w-5 text-warm-ivory sm:h-6 sm:w-6"
                       />
                       <span className="h-1.5 w-1.5 rounded-full bg-burnt-orange" />
-                      <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-charcoal">
+                      <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-charcoal sm:text-[11px]">
                         {item.tag}
                       </span>
                     </div>
 
                     <span
                       aria-hidden="true"
-                      className="absolute bottom-3.5 right-3.5 z-10 grid h-10 w-10 place-items-center rounded-full bg-soft-white text-charcoal shadow-md transition-all duration-300 group-hover:scale-110 group-hover:bg-burnt-orange group-hover:text-soft-white"
+                      className="absolute bottom-4 right-4 z-10 grid h-11 w-11 place-items-center rounded-full bg-warm-ivory text-charcoal shadow-md transition-all duration-300 group-hover:scale-110 group-hover:bg-burnt-orange group-hover:text-soft-white"
                     >
                       <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:rotate-45" />
                     </span>
                   </Link>
 
-                  <div className="mt-5 px-0.5">
-                    <div className="flex flex-wrap gap-2">
+                  {/* Editorial Division Copy */}
+                  <div
+                    className={`flex flex-col items-start px-1 lg:col-span-5 ${
+                      item.reverse ? "lg:order-1" : "lg:order-2"
+                    }`}
+                  >
+                    <span className="font-display text-5xl font-bold leading-none tracking-[-0.04em] text-deep-brown/20 sm:text-6xl">
+                      {item.num}
+                    </span>
+
+                    <h3 className="mt-4 font-display text-2xl font-semibold tracking-[-0.025em] leading-[1.12] text-charcoal sm:text-3xl lg:text-[34px]">
+                      <Link
+                        href={item.href}
+                        className="transition-colors hover:text-burnt-orange"
+                      >
+                        {item.title}
+                      </Link>
+                    </h3>
+
+                    <p className="mt-3.5 text-[15px] leading-relaxed text-muted sm:text-base">
+                      {item.body}
+                    </p>
+
+                    <div className="mt-5 flex flex-wrap gap-2">
                       {item.chips.map((chip) => (
                         <span
                           key={chip}
-                          className="rounded-full border border-warm-grey bg-warm-ivory/80 px-3 py-0.5 font-mono text-[10.5px] text-deep-brown"
+                          className="rounded-full border border-charcoal/10 bg-soft-white px-3.5 py-1 font-mono text-[11px] text-deep-brown"
                         >
                           {chip}
                         </span>
                       ))}
                     </div>
 
-                    <h3 className="mt-3.5 font-display text-xl font-semibold tracking-[-0.02em] text-charcoal transition-colors group-hover:text-burnt-orange sm:text-2xl">
-                      <Link href={item.href}>{item.title}</Link>
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">
-                      {item.body}
-                    </p>
+                    <div className="mt-7">
+                      <ShapeButton
+                        label={item.cta}
+                        href={item.href}
+                        variant="dark"
+                      />
+                    </div>
                   </div>
                 </article>
               </Reveal>
@@ -275,7 +299,7 @@ export default function HomePage() {
       <section
         id="products"
         aria-labelledby="products-heading"
-        className="border-y border-warm-grey bg-warm-ivory py-14 sm:py-20 lg:py-24"
+        className="scroll-mt-24 border-y border-warm-grey bg-warm-ivory py-14 sm:py-20 lg:py-24"
       >
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -300,11 +324,7 @@ export default function HomePage() {
           <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:mt-14 lg:gap-x-12">
             {productsOfInvytra.map((product, index) => (
               <Reveal key={product.slug} delay={index * 0.08}>
-                <article
-                  className={`group flex flex-col ${
-                    index % 2 === 1 ? "md:mt-14 lg:mt-16" : ""
-                  }`}
-                >
+                <article className="group flex flex-col">
                   {/* Seamless Sculpted Warm-Ivory Image Cutout (Blends 100% into bg-warm-ivory) */}
                   <a
                     href={product.liveUrl}
