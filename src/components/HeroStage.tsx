@@ -28,16 +28,17 @@ export function HeroStage() {
             className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#14100D]/55 via-charcoal/15 to-transparent"
           />
 
-          {/* TOP-LEFT SCULPTED SOFT-WHITE CUTOUT (Exact quarter-round fillet radii on all breakpoints) */}
+          {/* TOP-LEFT SCULPTED SOFT-WHITE HEADLINE & STEPPED CTA CUTOUT */}
           <div className="relative z-20 flex flex-col items-start">
-            <div className="relative max-w-[94%] rounded-br-[24px] bg-soft-white pt-2 pr-5 pb-5 sm:max-w-[600px] sm:rounded-br-[32px] sm:pt-3 sm:pr-9 sm:pb-7 lg:max-w-[710px] lg:pr-12 lg:pb-8">
+            {/* Step 1: Primary Headline Block */}
+            <div className="relative max-w-[93%] rounded-br-[24px] bg-soft-white pr-5 pb-4 pt-2 sm:max-w-[650px] sm:rounded-br-[32px] sm:pr-10 sm:pb-6 sm:pt-3 lg:max-w-[770px] lg:pr-12 lg:pb-7">
               <CornerFillet
                 corner="tl"
                 className="absolute left-full top-0 h-6 w-6 text-soft-white sm:h-8 sm:w-8"
               />
               <CornerFillet
                 corner="tl"
-                className="absolute left-0 top-full h-6 w-6 text-soft-white sm:h-8 sm:w-8"
+                className="absolute left-0 top-full h-6 w-6 text-soft-white sm:h-8 sm:w-8 lg:hidden"
               />
 
               <div className="inline-flex items-center gap-2 rounded-full border border-warm-grey bg-warm-ivory/90 px-3 py-1">
@@ -50,18 +51,30 @@ export function HeroStage() {
 
               <h1
                 id="hero-title"
-                className="mt-4 font-display text-[34px] font-semibold leading-[1.03] tracking-[-0.035em] text-charcoal sm:mt-5 sm:text-[52px] lg:text-[64px] lg:leading-[1.01]"
+                className="mt-4 font-display text-[36px] font-semibold leading-[1.03] tracking-[-0.035em] text-charcoal sm:mt-5 sm:text-[56px] lg:text-[68px] lg:leading-[1.01]"
               >
                 Ideas deserve more than imagination
                 <span className="text-burnt-orange">.</span>
               </h1>
+            </div>
 
-              <p className="mt-3.5 max-w-[42ch] text-[14px] leading-[1.6] text-muted sm:mt-4 sm:text-[16px]">
+            {/* Step 2: Stepped Supporting Copy & ShapeButton CTA Cutout */}
+            <div className="relative max-w-[88%] rounded-br-[24px] bg-soft-white pr-5 pb-4 sm:max-w-[540px] sm:rounded-br-[32px] sm:pr-8 sm:pb-6 lg:max-w-[590px]">
+              <CornerFillet
+                corner="tl"
+                className="absolute left-full top-0 hidden h-6 w-6 text-soft-white sm:block sm:h-8 sm:w-8"
+              />
+              <CornerFillet
+                corner="tl"
+                className="absolute left-0 top-full h-6 w-6 text-soft-white sm:h-8 sm:w-8"
+              />
+
+              <p className="max-w-[42ch] text-[14px] leading-[1.6] text-muted sm:text-[16px]">
                 We bring technology, creativity and learning together to craft
                 software products, 1:1 education, and digital event experiences.
               </p>
 
-              <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-6">
+              <div className="mt-5 flex flex-wrap items-center gap-3">
                 <ShapeButton
                   label="Explore Invytra"
                   href="#divisions-showcase"
