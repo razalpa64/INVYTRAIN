@@ -42,7 +42,7 @@ export function WorkDirectory() {
                   : "border border-warm-grey bg-soft-white text-charcoal hover:border-charcoal/35"
               }`}
             >
-              {option === "Product" ? "Invytra Products" : option}
+              {option === "Product" ? "Products of Invytra" : option}
             </button>
           );
         })}
@@ -57,7 +57,7 @@ export function WorkDirectory() {
             className="grid grid-cols-1 gap-8 rounded-3xl border border-warm-grey bg-soft-white p-6 sm:p-8 lg:grid-cols-12 lg:items-center"
           >
             <div className="lg:col-span-6">
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[22px] border border-warm-grey bg-warm-ivory">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[22px] bg-warm-ivory">
                 <Image
                   src={item.imagePath}
                   alt={item.imageAlt}
@@ -68,11 +68,11 @@ export function WorkDirectory() {
                 <div className="relative z-10 inline-flex items-center gap-2 rounded-br-[18px] bg-soft-white px-3.5 py-2">
                   <CornerFillet
                     corner="tl"
-                    className="absolute left-full top-0 h-4 w-4 text-soft-white"
+                    className="absolute left-full top-0 h-[18px] w-[18px] text-soft-white"
                   />
                   <CornerFillet
                     corner="tl"
-                    className="absolute left-0 top-full h-4 w-4 text-soft-white"
+                    className="absolute left-0 top-full h-[18px] w-[18px] text-soft-white"
                   />
                   <span className="h-1.5 w-1.5 rounded-full bg-burnt-orange" />
                   <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-charcoal">

@@ -153,7 +153,7 @@ export default function LearningPage() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="relative overflow-hidden rounded-[28px] border border-warm-grey bg-soft-white">
+              <div className="relative overflow-hidden rounded-[28px] bg-soft-white">
                 <div className="relative aspect-[4/3] w-full overflow-hidden">
                   <Image
                     src="/images/division-learning.jpg"
@@ -166,11 +166,11 @@ export default function LearningPage() {
                   <div className="relative z-10 inline-flex items-center gap-2 rounded-br-[22px] bg-warm-ivory px-4 py-2.5">
                     <CornerFillet
                       corner="tl"
-                      className="absolute left-full top-0 h-5 w-5 text-warm-ivory"
+                      className="absolute left-full top-0 h-[22px] w-[22px] text-warm-ivory"
                     />
                     <CornerFillet
                       corner="tl"
-                      className="absolute left-0 top-full h-5 w-5 text-warm-ivory"
+                      className="absolute left-0 top-full h-[22px] w-[22px] text-warm-ivory"
                     />
                     <span className="h-1.5 w-1.5 rounded-full bg-burnt-orange" />
                     <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-charcoal">

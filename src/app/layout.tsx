@@ -34,7 +34,7 @@ export const viewport: Viewport = {
 };
 
 const SITE_DESCRIPTION =
-  "Learn · Create · Celebrate. Invytra unites personalized 1:1 tutoring (Invytra Learning), custom software and websites (Invytra Projects), and interactive digital event experiences (Invytra Events).";
+  "Learn · Create · Celebrate. Invytra unites personalized 1:1 tutoring (Invytra Learning), custom software and websites (Invytra Projects), interactive digital event experiences (Invytra Events), and standalone web products.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BRAND.domain),

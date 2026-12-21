@@ -58,7 +58,7 @@ const DEV_STAGES = [
 
 export default function ProjectsPage() {
   const projectWork = SELECTED_WORK.filter(
-    (item) => item.division === "Projects" || item.division === "Product"
+    (item) => item.division === "Projects"
   );
 
   return (
@@ -301,10 +301,10 @@ export default function ProjectsPage() {
             {projectWork.map((item) => (
               <article
                 key={item.slug}
-                className="flex flex-col justify-between rounded-3xl border border-warm-grey bg-warm-ivory/45 p-6 sm:p-8"
+                className="flex flex-col justify-between rounded-3xl border border-warm-grey bg-warm-ivory p-6 sm:p-8"
               >
                 <div>
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[22px] border border-warm-grey bg-soft-white">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[22px] bg-soft-white">
                     <Image
                       src={item.imagePath}
                       alt={item.imageAlt}
@@ -315,17 +315,15 @@ export default function ProjectsPage() {
                     <div className="relative z-10 inline-flex items-center gap-2 rounded-br-[18px] bg-warm-ivory px-3.5 py-2">
                       <CornerFillet
                         corner="tl"
-                        className="absolute left-full top-0 h-4 w-4 text-warm-ivory"
+                        className="absolute left-full top-0 h-[18px] w-[18px] text-warm-ivory"
                       />
                       <CornerFillet
                         corner="tl"
-                        className="absolute left-0 top-full h-4 w-4 text-warm-ivory"
+                        className="absolute left-0 top-full h-[18px] w-[18px] text-warm-ivory"
                       />
                       <span className="h-1.5 w-1.5 rounded-full bg-burnt-orange" />
                       <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-charcoal">
-                        {item.verificationStatus === "verified-product"
-                          ? "Invytra Product"
-                          : "Engineering Build"}
+                        Engineering Build
                       </span>
                     </div>
                   </div>

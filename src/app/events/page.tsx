@@ -124,7 +124,7 @@ export default function EventsPage() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-5">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[28px] border border-warm-grey bg-soft-white">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[28px] bg-soft-white">
                 <Image
                   src="/images/division-events.jpg"
                   alt="Warm ivory stationery, burnt orange silk ribbon, and mobile invitation craft for Invytra Events"

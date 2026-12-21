@@ -40,6 +40,28 @@ export const SELECTED_WORK: WorkItem[] = [
     enquiryDivision: "projects",
   },
   {
+    slug: "pikachu-arcade",
+    title: "Pikachu Arcade — Two-Player Browser Games",
+    division: "Product",
+    category: "Invytra Product // Interactive Web Arcade",
+    summary:
+      "Twenty free browser games built for two players—chess, checkers, battleship, cards, quizzes and more—connected instantly via private five-letter room codes.",
+    description:
+      "Built and operated as an interactive consumer product of Invytra at pikachu.invytra.in. Designed for zero-friction two-player play across mobile and desktop browsers—open a private room, share a five-letter code, and play together with no downloads or accounts.",
+    capabilities: [
+      "Twenty classic two-player browser games including chess, checkers, battleship, cards, and quizzes",
+      "Instant five-letter private room codes with zero sign-up or installation required",
+      "Fast, mobile-first browser responsiveness engineered for two-player sessions anywhere",
+    ],
+    stackOrFormat: ["Invytra Product", "Real-Time Web Arcade", "20 Browser Games"],
+    imagePath: "/images/work-arcade.jpg",
+    imageAlt:
+      "Warm travertine stone and tactile two-player strategy game pieces representing Pikachu Arcade by Invytra",
+    liveUrl: "https://pikachu.invytra.in",
+    verificationStatus: "verified-product",
+    enquiryDivision: "projects",
+  },
+  {
     slug: "smart-attendance-recognition",
     title: "Smart Attendance & Facial Recognition System",
     division: "Projects",

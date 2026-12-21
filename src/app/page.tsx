@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ChevronDown, Mail, Phone } from "lucide-react";
+import { ArrowUpRight, ChevronDown, ExternalLink, Mail, Phone } from "lucide-react";
 import { ContactCTA } from "@/components/ContactCTA";
 import { CornerFillet } from "@/components/CornerFillet";
 import { HeroStage } from "@/components/HeroStage";
@@ -12,7 +12,7 @@ import { BRAND, DIVISIONS, PHILOSOPHY_PILLARS } from "@/data/brand";
 import { SELECTED_WORK } from "@/data/work";
 
 const HOME_DESCRIPTION =
-  "Learn · Create · Celebrate. Invytra unites personalized 1:1 tutoring (Invytra Learning), custom software and websites (Invytra Projects), and interactive digital event experiences (Invytra Events).";
+  "Learn · Create · Celebrate. Invytra unites personalized 1:1 tutoring (Invytra Learning), custom software and websites (Invytra Projects), interactive digital event experiences (Invytra Events), and standalone web products.";
 
 export const metadata: Metadata = {
   title: "INVYTRA — Build a Brighter Tomorrow",
@@ -33,18 +33,18 @@ const MARQUEE_ITEMS = [
   "01 · 1:1 Live Online Tutoring",
   "02 · Websites & Full-Stack Apps",
   "03 · Bespoke Digital Event Hubs",
-  "04 · Azhumathi Mayam Platform",
-  "Clean Architecture & Full Ownership",
+  "Azhumathi Mayam · Study Hub",
+  "Pikachu Arcade · Two-Player Games",
   "Build A Brighter Tomorrow",
 ];
 
-const STAGGERED_SHOWCASE = [
+const DIVISION_CARDS = [
   {
     num: "01",
     tag: "01 · LEARN — INVYTRA LEARNING",
     title: "Making education genuinely personal",
     body: "Live one-to-one online tutoring and STEM mentorship tailored around each learner's school syllabus, pace, and understanding.",
-    chips: ["CBSE · ICSE · State", "1:1 Live Mentors", "Diagnostic Start"],
+    chips: ["CBSE · ICSE · State", "1:1 Live Mentors"],
     href: "/learning",
     imagePath: DIVISIONS[0].imagePath,
     imageAlt: DIVISIONS[0].imageAlt,
@@ -55,7 +55,7 @@ const STAGGERED_SHOWCASE = [
     tag: "02 · CREATE — INVYTRA PROJECTS",
     title: "Turning ideas into digital products",
     body: "Custom studio websites, full-stack web & mobile apps, and structured capstone software systems with walkthrough documentation.",
-    chips: ["Next.js & Full-Stack", "Full Code Ownership", "Capstone Ready"],
+    chips: ["Next.js & Full-Stack", "Full Code Ownership"],
     href: "/projects",
     imagePath: DIVISIONS[1].imagePath,
     imageAlt: DIVISIONS[1].imageAlt,
@@ -66,22 +66,11 @@ const STAGGERED_SHOWCASE = [
     tag: "03 · CELEBRATE — INVYTRA EVENTS",
     title: "Creating memorable digital experiences",
     body: "Cinematic digital wedding invitations and event hubs bringing multi-ceremony schedules, venue maps, and live guest RSVPs together.",
-    chips: ["Live Guest RSVP", "Multi-Event Timelines", "WhatsApp Ready"],
+    chips: ["Live Guest RSVP", "Multi-Event Timelines"],
     href: "/events",
     imagePath: DIVISIONS[2].imagePath,
     imageAlt: DIVISIONS[2].imageAlt,
     staggered: false,
-  },
-  {
-    num: "04",
-    tag: "04 · PRODUCT OF INVYTRA",
-    title: "Azhumathi Mayam — University Study & GPA Platform",
-    body: "An independent educational web product built by Invytra giving university students organized notes, syllabus PDFs, question papers, and SGPA/CGPA tools.",
-    chips: ["azhumathimayam.invytra.in", "6 Kerala Universities", "Live Web Product"],
-    href: "/work#azhumathi-mayam-platform",
-    imagePath: SELECTED_WORK[0].imagePath,
-    imageAlt: SELECTED_WORK[0].imageAlt,
-    staggered: true,
   },
 ];
 
@@ -91,8 +80,8 @@ const FAQS = [
     a: "Invytra follows three distinct focus areas—Learn, Create, and Celebrate. Choose Invytra Learning for 1:1 online tutoring and STEM mentorship, Invytra Projects for websites, apps, and software engineering, or Invytra Events for bespoke digital invitations and guest RSVP hubs.",
   },
   {
-    q: "Is Azhumathi Mayam part of Invytra Learning?",
-    a: "No. Azhumathi Mayam (azhumathimayam.invytra.in) is an independent educational web product built and maintained by Invytra for university students. Invytra Learning is our dedicated 1:1 live online tutoring and mentorship division.",
+    q: "Are Azhumathi Mayam and Pikachu Arcade separate from Invytra Learning & Projects?",
+    a: "Yes. Both Azhumathi Mayam (azhumathimayam.invytra.in) and Pikachu Arcade (pikachu.invytra.in) are independent web products built and operated by Invytra—distinct from our 1:1 tutoring and client engineering divisions.",
   },
   {
     q: "Do clients receive full ownership of code and event websites?",
@@ -109,6 +98,10 @@ const FAQS = [
 ];
 
 export default function HomePage() {
+  const productsOfInvytra = SELECTED_WORK.filter(
+    (item) => item.division === "Product"
+  );
+
   return (
     <>
       {/* SECTION 01: SCULPTED ARCHITECTURAL HERO */}
@@ -130,10 +123,26 @@ export default function HomePage() {
             <div className="lg:col-span-6 lg:col-start-7">
               <p className="text-base leading-[1.7] text-muted sm:text-[17px]">
                 Invytra brings education, software engineering, and digital
-                celebration design together under one focused parent studio. Every
-                project—whether a student&apos;s weekly study roadmap, a custom
-                web platform, or a milestone wedding hub—is shaped personally from
-                first scope to handover.
+                celebration design together under one focused parent studio—and
+                builds independent live web products including{" "}
+                <a
+                  href="https://azhumathimayam.invytra.in"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-charcoal underline decoration-burnt-orange/50 underline-offset-4 hover:text-burnt-orange"
+                >
+                  Azhumathi Mayam
+                </a>{" "}
+                and{" "}
+                <a
+                  href="https://pikachu.invytra.in"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-charcoal underline decoration-burnt-orange/50 underline-offset-4 hover:text-burnt-orange"
+                >
+                  Pikachu Arcade
+                </a>
+                .
               </p>
 
               <div className="mt-7 flex flex-wrap items-center gap-4">
@@ -169,52 +178,51 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 03: STAGGERED 2-COLUMN ECOSYSTEM & PRODUCT SHOWCASE */}
+      {/* SECTION 03: THE THREE DIVISIONS — LEARN · CREATE · CELEBRATE */}
       <section
         id="divisions-showcase"
-        aria-labelledby="showcase-heading"
+        aria-labelledby="divisions-heading"
         className="bg-soft-white py-12 sm:py-16 lg:py-20"
       >
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-burnt-orange">
-                Ecosystem &mdash; {BRAND.motto}
+                Our Ecosystem &mdash; {BRAND.motto}
               </span>
               <h2
-                id="showcase-heading"
+                id="divisions-heading"
                 className="mt-3 max-w-3xl font-display text-3xl font-semibold tracking-tight leading-[1.1] text-charcoal sm:text-5xl"
               >
-                Three dedicated divisions and our flagship student product.
+                Three specialized divisions under one brand.
               </h2>
             </div>
             <ShapeButton label="Explore our work" href="/work" variant="dark" />
           </div>
 
-          {/* MadeByShape Staggered Visual Showcase Grid */}
-          <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:mt-16 lg:gap-x-12 lg:gap-y-16">
-            {STAGGERED_SHOWCASE.map((item) => (
+          <div className="mt-12 grid grid-cols-1 gap-x-7 gap-y-12 md:grid-cols-3 lg:mt-14 lg:gap-x-9">
+            {DIVISION_CARDS.map((item) => (
               <Reveal key={item.num}>
                 <article
                   className={`group flex flex-col ${
-                    item.staggered ? "md:mt-16 lg:mt-24" : ""
+                    item.staggered ? "lg:mt-10" : ""
                   }`}
                 >
-                  {/* Sculpted Rounded Image Frame with Concave Corner Notch */}
+                  {/* Seamless Sculpted Rounded Image Card (No border conflict with CornerFillet) */}
                   <Link
                     href={item.href}
-                    className="relative block aspect-[16/11] w-full overflow-hidden rounded-[24px] border border-warm-grey bg-warm-ivory sm:rounded-[30px]"
+                    className="relative block aspect-[4/3] w-full overflow-hidden rounded-[24px] bg-warm-ivory sm:rounded-[28px]"
                   >
                     <Image
                       src={item.imagePath}
                       alt={item.imageAlt}
                       fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
+                      sizes="(max-width: 768px) 100vw, 33vw"
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
 
-                    {/* Top-Left Concave Soft-White Cutout Tag */}
-                    <div className="relative z-10 inline-flex items-center gap-2 rounded-br-[20px] bg-soft-white px-4 py-2.5 sm:rounded-br-[24px] sm:px-5 sm:py-3">
+                    {/* Seamless Top-Left Concave Soft-White Cutout Tag (Exact 20px / 24px radius match) */}
+                    <div className="relative z-10 inline-flex items-center gap-2 rounded-br-[20px] bg-soft-white px-4 py-2.5 sm:rounded-br-[24px] sm:px-4 sm:py-2.5">
                       <CornerFillet
                         corner="tl"
                         className="absolute left-full top-0 h-5 w-5 text-soft-white sm:h-6 sm:w-6"
@@ -224,37 +232,35 @@ export default function HomePage() {
                         className="absolute left-0 top-full h-5 w-5 text-soft-white sm:h-6 sm:w-6"
                       />
                       <span className="h-1.5 w-1.5 rounded-full bg-burnt-orange" />
-                      <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-charcoal sm:text-[11px]">
+                      <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-charcoal">
                         {item.tag}
                       </span>
                     </div>
 
-                    {/* Floating Hover Arrow Pill */}
                     <span
                       aria-hidden="true"
-                      className="absolute bottom-4 right-4 z-10 grid h-11 w-11 place-items-center rounded-full bg-soft-white text-charcoal shadow-md transition-all duration-300 group-hover:scale-110 group-hover:bg-burnt-orange group-hover:text-soft-white"
+                      className="absolute bottom-3.5 right-3.5 z-10 grid h-10 w-10 place-items-center rounded-full bg-soft-white text-charcoal shadow-md transition-all duration-300 group-hover:scale-110 group-hover:bg-burnt-orange group-hover:text-soft-white"
                     >
                       <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:rotate-45" />
                     </span>
                   </Link>
 
-                  {/* Meta Tags + Editorial Title & Description */}
-                  <div className="mt-5 px-1">
+                  <div className="mt-5 px-0.5">
                     <div className="flex flex-wrap gap-2">
                       {item.chips.map((chip) => (
                         <span
                           key={chip}
-                          className="rounded-full border border-warm-grey bg-warm-ivory/75 px-3 py-0.5 font-mono text-[10.5px] text-deep-brown"
+                          className="rounded-full border border-warm-grey bg-warm-ivory/80 px-3 py-0.5 font-mono text-[10.5px] text-deep-brown"
                         >
                           {chip}
                         </span>
                       ))}
                     </div>
 
-                    <h3 className="mt-3.5 font-display text-2xl font-semibold tracking-[-0.02em] text-charcoal transition-colors group-hover:text-burnt-orange sm:text-[28px]">
+                    <h3 className="mt-3.5 font-display text-xl font-semibold tracking-[-0.02em] text-charcoal transition-colors group-hover:text-burnt-orange sm:text-2xl">
                       <Link href={item.href}>{item.title}</Link>
                     </h3>
-                    <p className="mt-2 max-w-[54ch] text-sm leading-relaxed text-muted sm:text-[15px]">
+                    <p className="mt-2 text-sm leading-relaxed text-muted">
                       {item.body}
                     </p>
                   </div>
@@ -265,10 +271,139 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 04: OBSIDIAN DARK PROCESS BAND */}
+      {/* SECTION 04: PRODUCTS OF INVYTRA (Dedicated Standalone Product Showcase) */}
+      <section
+        id="products"
+        aria-labelledby="products-heading"
+        className="border-y border-warm-grey bg-warm-ivory py-14 sm:py-20 lg:py-24"
+      >
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-burnt-orange">
+                Products of Invytra
+              </span>
+              <h2
+                id="products-heading"
+                className="mt-3 max-w-3xl font-display text-3xl font-semibold tracking-tight leading-[1.1] text-charcoal sm:text-5xl"
+              >
+                Independent live web platforms built &amp; operated by Invytra.
+              </h2>
+            </div>
+            <ShapeButton
+              label="Explore all work"
+              href="/work"
+              variant="dark"
+            />
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:mt-14 lg:gap-x-12">
+            {productsOfInvytra.map((product, index) => (
+              <Reveal key={product.slug} delay={index * 0.08}>
+                <article
+                  className={`group flex flex-col ${
+                    index % 2 === 1 ? "md:mt-14 lg:mt-16" : ""
+                  }`}
+                >
+                  {/* Seamless Sculpted Warm-Ivory Image Cutout (Blends 100% into bg-warm-ivory) */}
+                  <a
+                    href={product.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="relative block aspect-[16/10] w-full overflow-hidden rounded-[24px] bg-soft-white sm:rounded-[30px]"
+                  >
+                    <Image
+                      src={product.imagePath}
+                      alt={product.imageAlt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    />
+
+                    {/* Top-Left Concave Warm-Ivory Cutout Tag */}
+                    <div className="relative z-10 inline-flex items-center gap-2 rounded-br-[20px] bg-warm-ivory px-4 py-2.5 sm:rounded-br-[24px] sm:px-5 sm:py-3">
+                      <CornerFillet
+                        corner="tl"
+                        className="absolute left-full top-0 h-5 w-5 text-warm-ivory sm:h-6 sm:w-6"
+                      />
+                      <CornerFillet
+                        corner="tl"
+                        className="absolute left-0 top-full h-5 w-5 text-warm-ivory sm:h-6 sm:w-6"
+                      />
+                      <span className="h-1.5 w-1.5 rounded-full bg-burnt-orange" />
+                      <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-charcoal sm:text-[11px]">
+                        {product.liveUrl?.replace("https://", "")}
+                      </span>
+                    </div>
+
+                    <span
+                      aria-hidden="true"
+                      className="absolute bottom-4 right-4 z-10 grid h-11 w-11 place-items-center rounded-full bg-warm-ivory text-charcoal shadow-md transition-all duration-300 group-hover:scale-110 group-hover:bg-burnt-orange group-hover:text-soft-white"
+                    >
+                      <ExternalLink className="h-4 w-4" />
+                    </span>
+                  </a>
+
+                  <div className="mt-5 px-0.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      {product.stackOrFormat.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-full border border-charcoal/10 bg-soft-white px-3 py-0.5 font-mono text-[10.5px] text-deep-brown"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    <h3 className="mt-3.5 font-display text-2xl font-semibold tracking-[-0.02em] text-charcoal sm:text-[28px]">
+                      <a
+                        href={product.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="transition-colors hover:text-burnt-orange"
+                      >
+                        {product.title}
+                      </a>
+                    </h3>
+                    <p className="mt-2 max-w-[54ch] text-sm leading-relaxed text-muted sm:text-[15px]">
+                      {product.summary}
+                    </p>
+
+                    <div className="mt-4 flex flex-wrap items-center gap-5">
+                      {product.liveUrl && (
+                        <a
+                          href={product.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-sm font-semibold text-burnt-orange hover:underline"
+                        >
+                          <span>
+                            Launch {product.liveUrl.replace("https://", "")}
+                          </span>
+                          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                        </a>
+                      )}
+                      <Link
+                        href={`/work#${product.slug}`}
+                        className="inline-flex items-center gap-1.5 text-sm font-medium text-charcoal transition-colors hover:text-burnt-orange"
+                      >
+                        <span>View product details</span>
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 05: OBSIDIAN DARK PROCESS BAND */}
       <WorkflowStage />
 
-      {/* SECTION 05: STUDIO PRINCIPLES (CLEAN 3-COLUMN RULED BAND) */}
+      {/* SECTION 06: STUDIO PHILOSOPHY */}
       <section className="bg-soft-white py-14 sm:py-20">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="rounded-[24px] border border-warm-grey bg-warm-ivory/70 p-6 sm:rounded-[32px] sm:p-10 lg:p-14">
@@ -303,7 +438,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 06: STICKY FAQ SPLIT + DIRECT STUDIO SUPPORT */}
+      {/* SECTION 07: STICKY FAQ SPLIT + DIRECT STUDIO SUPPORT */}
       <section
         id="faq"
         aria-labelledby="homepage-faq-heading"
@@ -321,7 +456,8 @@ export default function HomePage() {
               Questions people ask before starting.
             </h2>
             <p className="mt-4 text-muted">
-              Clear answers across our three divisions. Don&apos;t see yours?{" "}
+              Clear answers across our divisions and live products. Don&apos;t
+              see yours?{" "}
               <Link
                 href="/contact"
                 className="font-medium text-burnt-orange underline underline-offset-4 hover:text-deep-brown"
@@ -389,7 +525,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 07: CLOSING EDITORIAL CTA */}
+      {/* SECTION 08: CLOSING EDITORIAL CTA */}
       <ContactCTA />
     </>
   );

@@ -30,7 +30,7 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-12 lg:gap-8">
           {/* Brand identity column featuring the original supplied logo seamlessly on #000000 */}
           <div className="col-span-2 flex flex-col items-start lg:col-span-4">
-            <BrandLogo variant="full-dark" className="-ml-2" />
+            <BrandLogo variant="full-dark" />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-warm-ivory/75">
               {BRAND.mottoTitleCase}. Technology, personalized education, and
               digital event craft under one disciplined studio.

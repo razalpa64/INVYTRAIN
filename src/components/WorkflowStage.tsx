@@ -96,7 +96,7 @@ const NODE_STAGES: Record<FocusKey, FocusStageSpec> = {
     icon: GitBranch,
     nodeX: 54,
     nodeY: 48,
-    calloutStyle: { left: "30%", top: "18px" },
+    calloutStyle: { left: "26%", top: "18px" },
     arrowPath: "M 515 130 Q 536 148 538 188",
   },
   create: {
@@ -111,8 +111,8 @@ const NODE_STAGES: Record<FocusKey, FocusStageSpec> = {
     icon: PenTool,
     nodeX: 68,
     nodeY: 24,
-    calloutStyle: { left: "32%", top: "18px" },
-    arrowPath: "M 584 96 Q 622 98 654 106",
+    calloutStyle: { left: "24%", top: "18px" },
+    arrowPath: "M 505 88 Q 585 88 646 104",
   },
   review: {
     key: "review",
@@ -126,8 +126,8 @@ const NODE_STAGES: Record<FocusKey, FocusStageSpec> = {
     icon: CheckCircle2,
     nodeX: 68,
     nodeY: 72,
-    calloutStyle: { left: "32%", bottom: "20px" },
-    arrowPath: "M 584 356 Q 622 350 654 332",
+    calloutStyle: { left: "26%", bottom: "20px" },
+    arrowPath: "M 560 356 Q 612 350 652 332",
   },
   deliver: {
     key: "deliver",
@@ -156,8 +156,8 @@ const NODE_STAGES: Record<FocusKey, FocusStageSpec> = {
     icon: Send,
     nodeX: 93,
     nodeY: 48,
-    calloutStyle: { left: "66%", top: "18px" },
-    arrowPath: "M 896 130 Q 922 152 928 188",
+    calloutStyle: { right: "3%", top: "18px" },
+    arrowPath: "M 910 130 Q 926 156 928 188",
   },
 };
 

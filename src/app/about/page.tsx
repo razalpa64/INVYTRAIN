@@ -44,10 +44,28 @@ export default function AboutPage() {
               </h1>
               <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
                 Invytra exists to bring technology, education, and creative
-                digital experiences under one disciplined roof. Rather than
-                operating as a disconnected agency, every division reinforces a
-                shared commitment: build things people can trust, understand,
-                and genuinely enjoy using.
+                digital experiences under one disciplined roof—alongside
+                standalone live web products like{" "}
+                <a
+                  href="https://azhumathimayam.invytra.in"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-charcoal underline decoration-burnt-orange/50 underline-offset-4 hover:text-burnt-orange"
+                >
+                  Azhumathi Mayam
+                </a>{" "}
+                and{" "}
+                <a
+                  href="https://pikachu.invytra.in"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-charcoal underline decoration-burnt-orange/50 underline-offset-4 hover:text-burnt-orange"
+                >
+                  Pikachu Arcade
+                </a>
+                . Rather than operating as a disconnected agency, every branch
+                reinforces a shared commitment: build things people can trust,
+                understand, and genuinely enjoy using.
               </p>
             </div>
 
