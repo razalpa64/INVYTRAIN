@@ -1,5 +1,5 @@
 import { MessageSquare } from "lucide-react";
-import { PixelButton } from "@/components/PixelButton";
+import { ShapeButton } from "@/components/ShapeButton";
 import { BRAND } from "@/data/brand";
 
 interface ContactCTAProps {
@@ -12,10 +12,10 @@ interface ContactCTAProps {
 }
 
 export function ContactCTA({
-  eyebrow = "Get Started",
-  headingMuted = "Start with one conversation.",
-  heading = "Build a brighter tomorrow.",
-  description = "Share what you are planning—whether personalized 1:1 tutoring, a custom website or software build, or a digital celebration hub. You get clear next steps and honest scope with zero pressure.",
+  eyebrow = "Start a Project",
+  headingMuted = "Have something in mind?",
+  heading = "Let's build a brighter tomorrow.",
+  description = "Share what you are planning—whether personalized 1:1 tutoring, a custom website or software build, or a digital celebration hub. Clear next steps and honest scope with zero pressure.",
   divisionParam,
   primaryLabel = "Start a Conversation",
 }: ContactCTAProps) {
@@ -24,40 +24,41 @@ export function ContactCTA({
     : "/contact";
 
   return (
-    <section className="border-t border-warm-grey bg-warm-ivory py-14 sm:py-20 lg:py-24">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid items-center gap-8 rounded-2xl border border-warm-grey bg-soft-white p-6 shadow-[0_18px_40px_-30px_rgba(37,37,37,0.22)] sm:p-14 lg:grid-cols-2">
-          <div>
-            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-burnt-orange">
+    <section className="bg-soft-white py-14 sm:py-20 lg:py-24">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="grid items-center gap-8 rounded-[24px] border border-warm-grey bg-warm-ivory p-7 sm:rounded-[32px] sm:p-12 lg:grid-cols-12 lg:p-16">
+          <div className="lg:col-span-7">
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-burnt-orange">
               {eyebrow}
             </span>
-            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight leading-[1.12] sm:text-[44px]">
+            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight leading-[1.08] sm:text-5xl">
               <span className="block text-muted">{headingMuted}</span>
-              <span className="block text-charcoal">{heading}</span>
+              <span className="mt-1 block text-charcoal">{heading}</span>
             </h2>
           </div>
 
-          <div>
+          <div className="lg:col-span-5">
             <p className="text-[15px] leading-relaxed text-muted sm:text-base">
               {description}
             </p>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-              <PixelButton
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <ShapeButton
                 label={primaryLabel}
                 href={contactHref}
-                className="w-full justify-between sm:w-auto sm:justify-center"
+                variant="dark"
+                size="lg"
               />
               <a
                 href={BRAND.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-warm-grey bg-warm-ivory/65 px-5 text-sm font-medium text-charcoal transition-colors hover:border-charcoal/35 hover:bg-warm-ivory sm:w-auto"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-charcoal/15 bg-soft-white px-5 text-sm font-medium text-charcoal transition-colors hover:border-charcoal hover:bg-charcoal hover:text-soft-white"
               >
                 <MessageSquare
                   className="h-4 w-4 text-burnt-orange"
                   aria-hidden="true"
                 />
-                <span>WhatsApp {BRAND.phoneDisplay}</span>
+                <span>WhatsApp</span>
               </a>
             </div>
           </div>

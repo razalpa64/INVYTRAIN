@@ -10,7 +10,9 @@ import {
   UserCheck,
 } from "lucide-react";
 import { ContactCTA } from "@/components/ContactCTA";
+import { CornerFillet } from "@/components/CornerFillet";
 import { Reveal } from "@/components/MotionPrimitives";
+import { ShapeButton } from "@/components/ShapeButton";
 import { BRAND } from "@/data/brand";
 
 export const metadata: Metadata = {
@@ -134,26 +136,25 @@ export default function LearningPage() {
                 classrooms or one-size-fits-all videos.
               </p>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-3.5">
-                <Link
+              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                <ShapeButton
+                  label="Book a Parent / Student Enquiry"
                   href="/contact?division=learning"
-                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-charcoal px-6 text-sm font-medium text-soft-white transition-colors hover:bg-burnt-orange sm:w-auto sm:px-7"
-                >
-                  <span>Book a Parent / Student Enquiry</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+                  variant="dark"
+                  size="lg"
+                />
                 <a
                   href="#learning-options"
-                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-charcoal/20 bg-soft-white px-6 text-sm font-medium text-charcoal transition-colors hover:border-charcoal sm:w-auto sm:px-7"
+                  className="inline-flex h-12 items-center justify-center rounded-full border border-charcoal/20 bg-soft-white px-6 text-sm font-medium text-charcoal transition-colors hover:border-charcoal"
                 >
-                  <span>Explore Learning Options</span>
+                  Explore Learning Options
                 </a>
               </div>
             </div>
 
             <div className="lg:col-span-6">
-              <div className="overflow-hidden rounded-3xl border border-warm-grey bg-soft-white p-3">
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl">
+              <div className="relative overflow-hidden rounded-[28px] border border-warm-grey bg-soft-white">
+                <div className="relative aspect-[4/3] w-full overflow-hidden">
                   <Image
                     src="/images/division-learning.jpg"
                     alt="Warm, calm 1:1 online study desk representing Invytra Learning"
@@ -162,6 +163,20 @@ export default function LearningPage() {
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"
                   />
+                  <div className="relative z-10 inline-flex items-center gap-2 rounded-br-[22px] bg-warm-ivory px-4 py-2.5">
+                    <CornerFillet
+                      corner="tl"
+                      className="absolute left-full top-0 h-5 w-5 text-warm-ivory"
+                    />
+                    <CornerFillet
+                      corner="tl"
+                      className="absolute left-0 top-full h-5 w-5 text-warm-ivory"
+                    />
+                    <span className="h-1.5 w-1.5 rounded-full bg-burnt-orange" />
+                    <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-charcoal">
+                      1:1 Live Online Tutoring
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>

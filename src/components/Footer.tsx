@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
+import { ScrollTopButton } from "@/components/ScrollTopButton";
 import { BRAND, DIVISIONS } from "@/data/brand";
 
 function InstagramIcon({ className }: { className?: string }) {
@@ -24,8 +25,8 @@ function InstagramIcon({ className }: { className?: string }) {
 
 export function Footer() {
   return (
-    <footer className="bg-black text-warm-ivory border-t border-white/10">
-      <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-10 lg:py-20">
+    <footer className="border-t border-white/10 bg-black text-warm-ivory">
+      <div className="mx-auto max-w-[1440px] px-5 pt-16 pb-10 sm:px-8 lg:px-10 lg:pt-20">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-12 lg:gap-8">
           {/* Brand identity column featuring the original supplied logo seamlessly on #000000 */}
           <div className="col-span-2 flex flex-col items-start lg:col-span-4">
@@ -42,41 +43,24 @@ export function Footer() {
           {/* Navigation */}
           <div className="col-span-1 lg:col-span-2">
             <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-warm-ivory/50">
-              Navigation
+              Explore
             </h2>
             <ul className="mt-5 space-y-3 text-sm">
-              <li>
-                <Link
-                  href="/"
-                  className="text-warm-ivory/85 transition-colors hover:text-burnt-orange"
-                >
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/work"
-                  className="text-warm-ivory/85 transition-colors hover:text-burnt-orange"
-                >
-                  Our Work
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/about"
-                  className="text-warm-ivory/85 transition-colors hover:text-burnt-orange"
-                >
-                  About
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/contact"
-                  className="text-warm-ivory/85 transition-colors hover:text-burnt-orange"
-                >
-                  Contact
-                </Link>
-              </li>
+              {[
+                { label: "Home", href: "/" },
+                { label: "Our Work", href: "/work" },
+                { label: "About", href: "/about" },
+                { label: "Contact", href: "/contact" },
+              ].map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-warm-ivory/85 transition-colors hover:text-burnt-orange"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -123,7 +107,7 @@ export function Footer() {
                   className="inline-flex items-center gap-2.5 text-warm-ivory/85 transition-colors hover:text-burnt-orange"
                 >
                   <Mail
-                    className="h-4 w-4 text-burnt-orange shrink-0"
+                    className="h-4 w-4 shrink-0 text-burnt-orange"
                     aria-hidden="true"
                   />
                   <span>{BRAND.email}</span>
@@ -137,7 +121,7 @@ export function Footer() {
                   className="inline-flex items-center gap-2.5 text-warm-ivory/85 transition-colors hover:text-burnt-orange"
                 >
                   <Phone
-                    className="h-4 w-4 text-burnt-orange shrink-0"
+                    className="h-4 w-4 shrink-0 text-burnt-orange"
                     aria-hidden="true"
                   />
                   <span>{BRAND.phoneDisplay} (WhatsApp)</span>
@@ -150,13 +134,13 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 text-warm-ivory/85 transition-colors hover:text-burnt-orange"
                 >
-                  <InstagramIcon className="h-4 w-4 text-burnt-orange shrink-0" />
+                  <InstagramIcon className="h-4 w-4 shrink-0 text-burnt-orange" />
                   <span>{BRAND.instagramHandle}</span>
                 </a>
               </li>
             </ul>
 
-            <div className="mt-6">
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link
                 href="/contact"
                 className="inline-flex items-center gap-2 rounded-full border border-warm-ivory/25 px-4 py-2 text-xs font-medium text-warm-ivory transition-colors hover:border-burnt-orange hover:bg-burnt-orange hover:text-soft-white"
@@ -164,12 +148,13 @@ export function Footer() {
                 <span>Enquire Now</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
+              <ScrollTopButton />
             </div>
           </div>
         </div>
 
         {/* Bottom Legal Bar */}
-        <div className="mt-16 flex flex-col gap-4 border-t border-white/10 pt-8 text-xs text-warm-ivory/55 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-8 text-xs text-warm-ivory/55 sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; 2026 {BRAND.name}. All rights reserved.
           </p>

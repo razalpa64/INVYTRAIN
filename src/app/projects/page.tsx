@@ -3,7 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Check, Code2, Cpu, ExternalLink, FileCode2, Globe } from "lucide-react";
 import { ContactCTA } from "@/components/ContactCTA";
+import { CornerFillet } from "@/components/CornerFillet";
 import { Reveal } from "@/components/MotionPrimitives";
+import { ShapeButton } from "@/components/ShapeButton";
 import { BRAND } from "@/data/brand";
 import { SELECTED_WORK } from "@/data/work";
 
@@ -85,19 +87,18 @@ export default function ProjectsPage() {
                 usability, and complete client ownership.
               </p>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-3.5">
-                <Link
+              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                <ShapeButton
+                  label="Start a Project Brief"
                   href="/contact?division=projects"
-                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-charcoal px-6 text-sm font-medium text-soft-white transition-colors hover:bg-burnt-orange sm:w-auto sm:px-7"
-                >
-                  <span>Start a Project Brief</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+                  variant="dark"
+                  size="lg"
+                />
                 <a
                   href="#project-portfolio"
-                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-charcoal/20 bg-warm-ivory/70 px-6 text-sm font-medium text-charcoal transition-colors hover:border-charcoal sm:w-auto sm:px-7"
+                  className="inline-flex h-12 items-center justify-center rounded-full border border-charcoal/20 bg-warm-ivory/70 px-6 text-sm font-medium text-charcoal transition-colors hover:border-charcoal"
                 >
-                  <span>Explore Work</span>
+                  Explore Work
                 </a>
               </div>
             </div>
@@ -303,7 +304,7 @@ export default function ProjectsPage() {
                 className="flex flex-col justify-between rounded-3xl border border-warm-grey bg-warm-ivory/45 p-6 sm:p-8"
               >
                 <div>
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-warm-grey bg-soft-white">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[22px] border border-warm-grey bg-soft-white">
                     <Image
                       src={item.imagePath}
                       alt={item.imageAlt}
@@ -311,6 +312,22 @@ export default function ProjectsPage() {
                       sizes="(max-width: 1024px) 100vw, 50vw"
                       className="object-cover"
                     />
+                    <div className="relative z-10 inline-flex items-center gap-2 rounded-br-[18px] bg-warm-ivory px-3.5 py-2">
+                      <CornerFillet
+                        corner="tl"
+                        className="absolute left-full top-0 h-4 w-4 text-warm-ivory"
+                      />
+                      <CornerFillet
+                        corner="tl"
+                        className="absolute left-0 top-full h-4 w-4 text-warm-ivory"
+                      />
+                      <span className="h-1.5 w-1.5 rounded-full bg-burnt-orange" />
+                      <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-charcoal">
+                        {item.verificationStatus === "verified-product"
+                          ? "Invytra Product"
+                          : "Engineering Build"}
+                      </span>
+                    </div>
                   </div>
                   <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.16em] text-burnt-orange">
                     {item.category}

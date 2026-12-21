@@ -325,7 +325,26 @@ body {
   animation-delay: var(--wdel, 0s);
 }
 
-/* Perspective hover frame for Oversized Division Rows */
+@keyframes invytra-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.studio-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: invytra-marquee 32s linear infinite;
+}
+
+.studio-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Perspective hover frame for Division / Work Cards */
 @media (min-width: 901px) and (hover: hover) {
   .oversized-perspective {
     perspective: 2000px;
@@ -361,7 +380,8 @@ body {
   .workflow-hairline-scan-y,
   .workflow-particle,
   .mobile-rail-drop,
-  .mobile-hub-scan {
+  .mobile-hub-scan,
+  .studio-marquee-track {
     animation: none !important;
   }
   .iso-card-group-a {

@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import {
-  ArrowUpRight,
   CalendarClock,
   Camera,
   Check,
@@ -12,8 +10,10 @@ import {
   Share2,
 } from "lucide-react";
 import { ContactCTA } from "@/components/ContactCTA";
+import { CornerFillet } from "@/components/CornerFillet";
 import { EventPreviewStudio } from "@/components/EventPreviewStudio";
 import { Reveal } from "@/components/MotionPrimitives";
+import { ShapeButton } from "@/components/ShapeButton";
 import { BRAND } from "@/data/brand";
 
 export const metadata: Metadata = {
@@ -96,19 +96,18 @@ export default function EventsPage() {
                 guest RSVPs into one thoughtful link.
               </p>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-3.5">
-                <Link
+              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                <ShapeButton
+                  label="Design Your Event Site"
                   href="/contact?division=events"
-                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-charcoal px-6 text-sm font-medium text-soft-white transition-colors hover:bg-burnt-orange sm:w-auto sm:px-7"
-                >
-                  <span>Design Your Event Site</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+                  variant="dark"
+                  size="lg"
+                />
                 <a
                   href="#event-preview"
-                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-charcoal/20 bg-warm-ivory/70 px-6 text-sm font-medium text-charcoal transition-colors hover:border-charcoal sm:w-auto sm:px-7"
+                  className="inline-flex h-12 items-center justify-center rounded-full border border-charcoal/20 bg-warm-ivory/70 px-6 text-sm font-medium text-charcoal transition-colors hover:border-charcoal"
                 >
-                  <span>Try Interactive Preview</span>
+                  Try Interactive Preview
                 </a>
               </div>
             </div>
@@ -125,7 +124,7 @@ export default function EventsPage() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-5">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-warm-grey bg-soft-white">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[28px] border border-warm-grey bg-soft-white">
                 <Image
                   src="/images/division-events.jpg"
                   alt="Warm ivory stationery, burnt orange silk ribbon, and mobile invitation craft for Invytra Events"
@@ -133,6 +132,20 @@ export default function EventsPage() {
                   sizes="(max-width: 1024px) 100vw, 42vw"
                   className="object-cover"
                 />
+                <div className="relative z-10 inline-flex items-center gap-2 rounded-br-[20px] bg-warm-ivory px-4 py-2.5">
+                  <CornerFillet
+                    corner="tl"
+                    className="absolute left-full top-0 h-5 w-5 text-warm-ivory"
+                  />
+                  <CornerFillet
+                    corner="tl"
+                    className="absolute left-0 top-full h-5 w-5 text-warm-ivory"
+                  />
+                  <span className="h-1.5 w-1.5 rounded-full bg-burnt-orange" />
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-charcoal">
+                    Bespoke Celebration Sites
+                  </span>
+                </div>
               </div>
               <p className="mt-6 font-mono text-xs uppercase tracking-[0.2em] text-burnt-orange">
                 Beyond Static Cards
