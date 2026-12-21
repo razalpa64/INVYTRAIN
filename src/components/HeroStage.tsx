@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { CornerFillet } from "@/components/CornerFillet";
+import { HeroMediaReel } from "@/components/HeroMediaReel";
 import { ShapeButton } from "@/components/ShapeButton";
 import { BRAND } from "@/data/brand";
 
@@ -73,20 +74,9 @@ export function HeroStage() {
             </div>
           </div>
 
-          {/* VISUAL ARTWORK CONTAINER (Dedicated full-width rounded card on mobile; dissolves via md:contents on PC) */}
+          {/* VISUAL ARTWORK CONTAINER (Dedicated full-width rounded slideshow card on mobile; dissolves via md:contents on PC) */}
           <div className="relative aspect-[16/11] w-full overflow-hidden rounded-[24px] bg-charcoal md:contents">
-            <Image
-              src="/images/hero-editorial.jpg"
-              alt="Warm ivory travertine stone and burnt-orange sculptural studio lighting representing Invytra"
-              fill
-              priority
-              sizes="(max-width: 768px) 100vw, 1440px"
-              className="object-cover object-center"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#14100D]/55 via-charcoal/15 to-transparent"
-            />
+            <HeroMediaReel />
 
             {/* BOTTOM ROW INSIDE ARTWORK FRAME */}
             <div className="relative z-20 flex h-full items-end justify-between md:mt-16 md:h-auto">
